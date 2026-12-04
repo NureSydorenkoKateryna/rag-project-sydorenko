@@ -4,23 +4,17 @@ import statistics
 from contextlib import nullcontext
 from pathlib import Path
 
-from huggingface_hub import hf_hub_download
 from llama_index.core.node_parser import SentenceSplitter
-from tokenizers import Tokenizer
 
-MODEL = "BAAI/bge-small-en-v1.5"
-MODEL_MAX_TOKENS = 512
+from src.embeddings.tokenizer import HFTokenizer
+from src.settings import MODEL_MAX_TOKENS, MODEL_NAME as MODEL
 
 
 def run(src: Path, dst, stats_path: Path, size: int, overlap: int) -> dict:
     """dst=None: лише статистика без запису чанків (для підбору параметрів)."""
-    tk = Tokenizer.from_file(hf_hub_download(MODEL, "tokenizer.json"))
-    count = lambda t: len(tk.encode(t, add_special_tokens=False).ids)
-    splitter = SentenceSplitter(
-        chunk_size=size,
-        chunk_overlap=overlap,
-        tokenizer=lambda t: tk.encode(t, add_special_tokens=False).ids,
-    )
+    tk = HFTokenizer(MODEL)
+    count = tk.count
+    splitter = SentenceSplitter(chunk_size=size, chunk_overlap=overlap, tokenizer=tk.encode)
     docs = chunks_total = over_size = not_substring = 0
     token_counts = []
     if dst is not None:
