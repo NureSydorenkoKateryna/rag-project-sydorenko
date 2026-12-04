@@ -1,0 +1,6 @@
+{
+  "name": "default",
+  "collection": "books_default",
+  "description": "Базові налаштування Chroma без змін",
+  "hnsw": {}
+}

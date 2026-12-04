@@ -1,0 +1,16 @@
+{
+  "collection": "books_cosine_accurate",
+  "config_name": "cosine_accurate",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "vectors": 20609,
+  "dimension": 384,
+  "hnsw": {
+    "space": "cosine",
+    "ef_construction": 200,
+    "ef_search": 200,
+    "max_neighbors": 32,
+    "resize_factor": 1.2,
+    "sync_threshold": 1000
+  },
+  "build_seconds": 1739.4
+}

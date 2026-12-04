@@ -1,0 +1,7 @@
+Запит: a boy wizard goes to a school of magic and fights a dark lord
+ #  distance  chunk_id                  doc_id                  title
+ 1    0.6244  doc_2890_5_1              doc_2890_5              A Wizard of Earthsea
+ 2    0.6277  doc_15414649_7060_1       doc_15414649_7060       Groosham Grange
+ 3    0.6627  doc_48648_105_0           doc_48648_105           Harry Potter and the Philosopher's Stone
+ 4    0.6661  doc_19608482_7811_0       doc_19608482_7811       Whispers in the Graveyard
+ 5    0.6683  doc_4263550_3467_1        doc_4263550_3467        The Novice

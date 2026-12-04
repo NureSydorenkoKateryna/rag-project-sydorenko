@@ -1,0 +1,7 @@
+Запит: detective investigates a murder on a train stuck in the snow
+ #  distance  chunk_id                  doc_id                  title
+ 1    0.6480  doc_22951256_8303_0       doc_22951256_8303       The Snowman
+ 2    0.6591  doc_20830044_8019_1       doc_20830044_8019       The Redeemer
+ 3    0.6646  doc_8488932_5323_0        doc_8488932_5323        Frost at Christmas
+ 4    0.6677  doc_1016830_1336_0        doc_1016830_1336        The Adventure of the Blue Carbuncle
+ 5    0.6914  doc_16588581_7266_0       doc_16588581_7266       The Good Husband of Zebra Drive

@@ -1,0 +1,54 @@
+{
+  "eval_set": "D:\\_university\\М_1к1с_2026\\ТРСШІ\\rag-project-sydorenko\\tests\\eval-set.jsonl",
+  "queries": 22,
+  "ks": [
+    5,
+    10
+  ],
+  "results": [
+    {
+      "config": "cosine_accurate",
+      "collection": "books_cosine_accurate",
+      "hnsw": {
+        "space": "cosine",
+        "ef_construction": 200,
+        "ef_search": 200,
+        "max_neighbors": 32,
+        "resize_factor": 1.2,
+        "sync_threshold": 1000
+      },
+      "recall_chunk@5": 0.8636,
+      "recall_doc@5": 0.9545,
+      "seconds@5": 0.93,
+      "recall_chunk@10": 0.8636,
+      "recall_doc@10": 0.9545,
+      "seconds@10": 0.71
+    },
+    {
+      "config": "default",
+      "collection": "books_default",
+      "hnsw": {
+        "space": "l2",
+        "ef_construction": 100,
+        "ef_search": 100,
+        "max_neighbors": 16,
+        "resize_factor": 1.2,
+        "sync_threshold": 1000
+      },
+      "recall_chunk@5": 0.8182,
+      "recall_doc@5": 0.8636,
+      "seconds@5": 0.77,
+      "recall_chunk@10": 0.8182,
+      "recall_doc@10": 0.8636,
+      "seconds@10": 0.72
+    }
+  ],
+  "best": {
+    "5": [
+      "cosine_accurate"
+    ],
+    "10": [
+      "cosine_accurate"
+    ]
+  }
+}

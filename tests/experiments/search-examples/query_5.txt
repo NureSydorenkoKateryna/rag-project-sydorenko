@@ -1,0 +1,5 @@
+Запит: whale hunting ship captain obsessed with revenge
+ #  distance  chunk_id                  doc_id                  title
+ 1    0.5239  doc_1790018_1957_2        doc_1790018_1957        The Thirteen-Gun Salute
+ 2    0.5367  doc_19859_30_1            doc_19859_30            Moby-Dick; or, The Whale
+ 3    0.5478  doc_13456832_6665_0       doc_13456832_6665       Dick Sand, A Captain at Fifteen

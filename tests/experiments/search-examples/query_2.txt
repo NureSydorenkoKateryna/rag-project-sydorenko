@@ -1,0 +1,7 @@
+Запит: group of kids stuck on an island with no adults and they turn into savages
+ #  distance  chunk_id                  doc_id                  title
+ 1    0.6012  doc_6613541_4700_0        doc_6613541_4700        Five on a Treasure Island
+ 2    0.6127  doc_8518130_5332_0        doc_8518130_5332        Knights of Forty Islands
+ 3    0.6225  doc_16543334_7261_1       doc_16543334_7261       Apocalypse
+ 4    0.6491  doc_31584_64_0            doc_31584_64            Lord of the Flies
+ 5    0.6666  doc_22459634_8234_0       doc_22459634_8234       Unwind

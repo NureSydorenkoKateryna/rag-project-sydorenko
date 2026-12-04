@@ -1,0 +1,11 @@
+{
+  "name": "cosine_accurate",
+  "collection": "books_cosine_accurate",
+  "description": "Косинусна відстань, щільніший граф і великий ef_search: максимальна точність наближеного пошуку",
+  "hnsw": {
+    "space": "cosine",
+    "max_neighbors": 32,
+    "ef_construction": 200,
+    "ef_search": 200
+  }
+}

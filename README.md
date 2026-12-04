@@ -9,6 +9,8 @@ RAG-система для пошуку книжки за описом (сцен�
 - [Технологічний стек](#технологічний-стек)
 - [Встановлення](#встановлення)
 - [Підготовка даних](#підготовка-даних)
+- [Векторний індекс](#векторний-індекс)
+- [Пошук і оцінювання](#пошук-і-оцінювання)
 - [Структура репозиторію](#структура-репозиторію)
 - [Етапи проєкту](#етапи-проєкту)
 
@@ -71,17 +73,19 @@ RAG-система для пошуку книжки за описом (сцен�
    source .venv/bin/activate
    ```
 
-4. Встановіть бібліотеки для підготовки даних:
+4. Встановіть PyTorch для CPU (без цього кроку pip завантажить версію з CUDA на кілька гігабайтів):
+
+   ```bash
+   pip install --index-url https://download.pytorch.org/whl/cpu torch
+   ```
+
+5. Встановіть бібліотеки проєкту (підготовка даних, ембединги, векторне сховище):
 
    ```bash
    pip install -r requirements.txt
    ```
 
-5. Встановіть бібліотеки наступних лабораторних робіт (індекс, ембединги, генерація):
-
-   ```bash
-   pip install chromadb sentence-transformers ollama
-   ```
+   Для генерації в наступних лабораторних додатково знадобиться `pip install ollama`.
 
 6. Встановіть [Ollama](https://ollama.com/download) і завантажте модель генерації (близько 2 ГБ):
 
@@ -96,7 +100,7 @@ RAG-система для пошуку книжки за описом (сцен�
    ollama list
    ```
 
-Модель ембедингів завантажується бібліотекою sentence-transformers автоматично під час першого використання. Версії бібліотек підготовки даних зафіксовано у файлі `requirements.txt`.
+Модель ембедингів завантажується з Hugging Face Hub під час першого використання і кешується в каталозі `models/` (не потрапляє в git). Версії бібліотек зафіксовано у файлі `requirements.txt`.
 
 ## Підготовка даних
 
@@ -127,7 +131,7 @@ RAG-система для пошуку книжки за описом (сцен�
 4. Чанкування. Готовий файл `data/processed/chunks.jsonl` (20 609 чанків) і статистика `data/processed/chunk_stats.json`:
 
    ```powershell
-   python src/ingestion/chunk.py --size 400 --overlap 80
+   python -m src.ingestion.chunk --size 400 --overlap 80
    ```
 
 5. За потреби підрахуйте найчастотніші слова корпусу (`data/processed/top_words.json`):
@@ -136,28 +140,105 @@ RAG-система для пошуку книжки за описом (сцен�
    python src/ingestion/top_words.py
    ```
 
-Для чанкування токенайзер моделі BAAI/bge-small-en-v1.5 завантажується з Hugging Face Hub, потрібне підключення до інтернету. Для Linux або macOS замініть команди першого кроку на `mkdir -p data/raw` і `curl -L -o ...`.
+Для чанкування токенайзер моделі BAAI/bge-small-en-v1.5 завантажується з Hugging Face Hub через адаптер `src/embeddings/tokenizer.py`, потрібне підключення до інтернету. Скрипти з `src/` запускаються як модулі (`python -m src....`) з кореня репозиторію. Для Linux або macOS замініть команди першого кроку на `mkdir -p data/raw` і `curl -L -o ...`.
 
 Усі параметри мають значення за замовчуванням і змінюються аргументами командного рядка (`--help`).
+
+## Векторний індекс
+
+Чанки кодуються моделлю BAAI/bge-small-en-v1.5 (вектори розмірності 384) і записуються в Chroma разом з метаданими чанка (`doc_id`, `chunk_index`, `title`, `author`, `date`, `genres`). Індекс зберігається локально в `data/index/chroma/` і не потрапляє в git.
+
+Побудова колекції з базовими налаштуваннями Chroma:
+
+```powershell
+python -m src.indexing.build_index --config tests/collection-configs/default.json
+```
+
+Запис іде пакетами по 512 чанків (`--batch-size`), у лог виводиться прогрес. Аргумент `--recreate` видаляє колекцію перед створенням.
+
+Колекції для експериментів з параметрами HNSW описано в [tests/collection-configs](tests/collection-configs/README.md):
+
+```powershell
+python -m src.indexing.build_index --config tests/collection-configs/cosine_accurate.json
+```
+
+Статистика кожної колекції (кількість векторів, розмірність, параметри HNSW, час побудови) записується в `tests/experiments/<колекція>/index_stats.json`.
+
+## Сервер Chroma і розмір індексу
+
+Розмір індексу на диску (вся папка і окремі файли):
+
+```powershell
+"{0:N1} МБ" -f ((Get-ChildItem data/index/chroma -Recurse -File | Measure-Object Length -Sum).Sum / 1MB)
+Get-ChildItem data/index/chroma -Recurse -File | Sort-Object Length -Descending | Select-Object -First 5 FullName, Length
+```
+
+Основну частину займає `chroma.sqlite3` (вектори, тексти, метадані), файли графа HNSW лежать у підкаталогах з UUID сегментів.
+
+## Пошук і оцінювання
+
+Пошук найближчих чанків за запитом (k та колекція задаються аргументами):
+
+```powershell
+python -m src.retrieval.search "boy wizard goes to a school of magic" -k 5 --collection books_default
+```
+
+Результати впорядковані за зростанням відстані (менше значення означає ближчий чанк), для кожного виводяться `chunk_id`, `doc_id`, відстань і назва книжки. Шкала відстані залежить від метрики колекції: `l2` дає квадрат евклідової відстані, `cosine` дає 1 − косинусна подібність, тому відстані з різних колекцій між собою не порівнюються. Аргумент `--json` дає вивід у JSON.
+
+Оцінювальний набір із 22 пар «запит — релевантний чанк» лежить у [tests/eval-set.jsonl](tests/eval-set.jsonl), пояснення до запитів у [tests/eval-set.md](tests/eval-set.md).
+
+Recall@k для однієї колекції (рахується за чанком і за книжкою):
+
+```powershell
+python -m src.evaluation.recall -k 5 --collection books_default --out tests/experiments/books_default/recall@5.json
+```
+
+Порівняння всіх конфігурацій для k = 5 і k = 10. Колекції обробляються послідовно:
+
+```powershell
+python -m src.evaluation.run_experiments
+python -m src.evaluation.run_experiments --configs tests/collection-configs/default.json --collection books_default
+```
+
+Результати записуються в `tests/experiments/<колекція>/recall@k.json` і `tests/experiments/summary.json`, опис і зведені таблиці в [tests/experiments/README.md](tests/experiments/README.md). На оцінювальному наборі базова конфігурація Chroma дає Recall@5 = Recall@10 = 0,86 за чанком і 0,95 за книжкою, що збігається з точним пошуком.
+
+Перевірка контрактів адаптерів (потрібна побудована колекція `books_default`):
+
+```powershell
+python -m unittest tests.test_contracts
+```
+
+hnswlib на Windows не записує файли індексу за шляхом з кирилицею, тому скрипти слід запускати з кореня репозиторію: адаптер передає в Chroma відносний шлях `data/index/chroma`.
 
 ## Структура репозиторію
 
 ```
 rag-project-sydorenko/
 ├── src/
-│   └── ingestion/   підготовка даних: очищення, фільтрація, чанкування
+│   ├── ingestion/   підготовка даних: очищення, фільтрація, чанкування
+│   ├── embeddings/  контракти та адаптери токенайзера й моделі ембедингів, кеш моделі
+│   ├── vectorstore/ контракт і адаптер векторного сховища Chroma
+│   ├── indexing/    побудова векторного індексу
+│   ├── retrieval/   пошук найближчих чанків
+│   ├── evaluation/  Recall@k та експерименти з конфігураціями
+│   └── settings.py  спільні налаштування (модель, шляхи)
+├── tests/
+│   ├── eval-set.jsonl      оцінювальний набір (пояснення в eval-set.md)
+│   ├── test_contracts.py   перевірка контрактів адаптерів
+│   ├── collection-configs/ конфігурації колекцій Chroma
+│   └── experiments/        результати експериментів
+├── models/          кеш моделі ембедингів (не в git)
 ├── data/
 │   ├── raw/         початковий набір
 │   ├── interim/     проміжний очищений корпус
 │   ├── processed/   документи, чанки, статистика
+│   ├── index/       векторний індекс Chroma (не в git)
 │   └── experiments/ статистика порівняння параметрів чанкування
 ├── config/          файли конфігурації
 ├── reports/         звіти та data card
 ├── requirements.txt
 └── README.md
 ```
-
-У `src/` у наступних лабораторних з'являться підкаталоги для ембедингів, пошуку та оцінювання.
 
 ## Етапи проєкту
 
@@ -167,6 +248,6 @@ rag-project-sydorenko/
 |---|---|---|
 | `lab-1` | Проєктування: сценарій, корпус, стек, архітектура, репозиторій | виконано |
 | `lab-2` | Збір і підготовка даних | виконано |
-| `lab-3` | Векторні представлення та індекс | заплановано |
+| `lab-3` | Векторні представлення та індекс | виконано |
 | `lab-4` | Пошук і генерація | заплановано |
 | `lab-5` | Тестування | заплановано |

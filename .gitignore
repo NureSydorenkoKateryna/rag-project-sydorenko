@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 data/raw/
 data/interim/
+models/
+data/index/

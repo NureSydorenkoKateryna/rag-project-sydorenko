@@ -1,0 +1,7 @@
+Запит: girl has to fight other teenagers to the death in a tv show
+ #  distance  chunk_id                  doc_id                  title
+ 1    0.5862  doc_3603859_3080_0        doc_3603859_3080        Tempted Champions
+ 2    0.5958  doc_3733081_3168_0        doc_3733081_3168        Big Trouble
+ 3    0.5975  doc_3083277_2761_2        doc_3083277_2761        Stargirl
+ 4    0.6047  doc_4915976_3823_0        doc_4915976_3823        The Ruling Class
+ 5    0.6132  doc_5278111_4071_0        doc_5278111_4071        The Cat Ate My Gymsuit
