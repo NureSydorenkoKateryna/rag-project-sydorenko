@@ -15,7 +15,6 @@ class ChunkRecord:
 class SearchHit:
     chunk_id: str
     doc_id: str
-    score: float
     distance: float
     text: str
     metadata: dict[str, Any]

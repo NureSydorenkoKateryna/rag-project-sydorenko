@@ -22,8 +22,6 @@ def _to_chroma_meta(meta: dict[str, Any]) -> dict[str, Any]:
 
 
 def client_path(persist_dir: Path) -> str:
-    # hnswlib на Windows не записує файли індексу за шляхом з не-ASCII символами,
-    # тому в Chroma передається відносний шлях від поточного каталогу
     absolute = str(Path(persist_dir).resolve())
     relative = os.path.relpath(absolute)
     for candidate in (relative, absolute):
@@ -31,13 +29,6 @@ def client_path(persist_dir: Path) -> str:
             return candidate
     raise SystemExit(f"шлях до індексу містить не-ASCII символи: {absolute}. "
                      "Запускайте скрипти з кореня репозиторію або вкажіть --persist-dir з ASCII-шляхом")
-
-
-def similarity(distance: float, space: str) -> float:
-    # вихід bge вже має одиничну довжину (шар Normalize у моделі): для l2 Chroma повертає квадрат відстані, тому cos = 1 - d/2
-    if space == "l2":
-        return 1.0 - distance / 2.0
-    return 1.0 - distance
 
 
 class ChromaVectorStore:
@@ -64,10 +55,6 @@ class ChromaVectorStore:
         cfg = self.collection.configuration or {}
         return dict(cfg.get("hnsw") or {})
 
-    @property
-    def space(self) -> str:
-        return self.hnsw_config.get("space", "l2")
-
     def add(self, records: Sequence[ChunkRecord], embeddings: np.ndarray) -> None:
         self.collection.add(
             ids=[r.chunk_id for r in records],
@@ -82,12 +69,10 @@ class ChromaVectorStore:
     def search(self, query_embedding: np.ndarray, k: int) -> list[SearchHit]:
         res = self.collection.query(query_embeddings=[np.asarray(query_embedding, dtype=np.float32)], n_results=k,
                                     include=["distances", "documents", "metadatas"])
-        space = self.space
         hits = []
         for cid, dist, doc, meta in zip(res["ids"][0], res["distances"][0], res["documents"][0],
                                         res["metadatas"][0]):
-            hits.append(SearchHit(chunk_id=cid, doc_id=meta.get("doc_id", ""), score=similarity(dist, space),
-                                  distance=dist, text=doc, metadata=meta))
+            hits.append(SearchHit(chunk_id=cid, doc_id=meta.get("doc_id", ""), distance=dist, text=doc, metadata=meta))
         return hits
 
     @staticmethod
