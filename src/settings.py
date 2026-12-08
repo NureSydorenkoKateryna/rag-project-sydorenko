@@ -26,3 +26,4 @@ GENERATION_TEMPERATURE = 0.0
 GENERATION_NUM_CTX = 8192
 # одна повторна спроба, якщо відповідь не пройшла перевірку цитат
 MAX_ATTEMPTS = 2
+MAX_QUERY_CHARS = 600

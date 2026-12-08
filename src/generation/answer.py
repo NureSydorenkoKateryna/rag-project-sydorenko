@@ -7,7 +7,7 @@ from src.generation.prompt import NOT_ENOUGH, UNCERTAIN, Source, build_messages,
 from src.generation.validate import validate
 from src.retrieval.hybrid import HybridHit, HybridRetriever, make_hybrid_retriever
 from src.settings import GENERATION_MODEL, GENERATION_NUM_CTX, GENERATION_TEMPERATURE, GENERATION_TOP_K
-from src.settings import MAX_ATTEMPTS
+from src.settings import MAX_ATTEMPTS, MAX_QUERY_CHARS
 
 
 @dataclass
@@ -49,7 +49,13 @@ def generate(query: str, hits: list[HybridHit], model: str = GENERATION_MODEL) -
     return Answer(UNCERTAIN, sources, status="uncertain", attempts=MAX_ATTEMPTS, errors=errors)
 
 
+def check_query_length(query: str) -> None:
+    if len(query.strip()) > MAX_QUERY_CHARS:
+        raise ValueError(f"The query is too long: {len(query.strip())} characters, the limit is {MAX_QUERY_CHARS}.")
+
+
 def answer(query: str, retriever: HybridRetriever, k: int = GENERATION_TOP_K) -> Answer:
+    check_query_length(query)
     return generate(query, retriever.search(query, k) if query.strip() else [])
 
 
@@ -77,6 +83,10 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description="Пошук книжки за описом: гібридний пошук і генерація відповіді")
     ap.add_argument("query")
     a = ap.parse_args()
+    try:
+        check_query_length(a.query)  # до завантаження моделей та індексу
+    except ValueError as e:
+        raise SystemExit(str(e))
     try:
         print_answer(a.query, answer(a.query, make_hybrid_retriever()))
     except (ConnectionError, ollama.ResponseError) as e:
