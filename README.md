@@ -10,6 +10,7 @@ RAG-система для пошуку книжки за описом (сцен�
 - [Встановлення](#встановлення)
 - [Підготовка даних](#підготовка-даних)
 - [Векторний індекс](#векторний-індекс)
+- [Розмір індексу](#розмір-індексу)
 - [Пошук і оцінювання](#пошук-і-оцінювання)
 - [Структура репозиторію](#структура-репозиторію)
 - [Етапи проєкту](#етапи-проєкту)
@@ -164,24 +165,23 @@ python -m src.indexing.build_index --config tests/collection-configs/cosine_accu
 
 Статистика кожної колекції (кількість векторів, розмірність, параметри HNSW, час побудови) записується в `tests/experiments/<колекція>/index_stats.json`.
 
-## Сервер Chroma і розмір індексу
+## Розмір індексу
 
 Розмір індексу на диску (вся папка і окремі файли):
 
 ```powershell
 "{0:N1} МБ" -f ((Get-ChildItem data/index/chroma -Recurse -File | Measure-Object Length -Sum).Sum / 1MB)
-Get-ChildItem data/index/chroma -Recurse -File | Sort-Object Length -Descending | Select-Object -First 5 FullName, Length
 ```
-
-Основну частину займає `chroma.sqlite3` (вектори, тексти, метадані), файли графа HNSW лежать у підкаталогах з UUID сегментів.
 
 ## Пошук і оцінювання
 
 Пошук найближчих чанків за запитом (k та колекція задаються аргументами):
 
 ```powershell
-python -m src.retrieval.search "boy wizard goes to a school of magic" -k 5 --collection books_default
+python -m src.retrieval.search "boy wizard goes to a school of magic" -k 5 --collection books_cosine_accurate
 ```
+
+Без аргументу `--collection` використовується `books_default` (значення з `src/settings.py`).
 
 Результати впорядковані за зростанням відстані (менше значення означає ближчий чанк), для кожного виводяться `chunk_id`, `doc_id`, відстань і назва книжки. Шкала відстані залежить від метрики колекції: `l2` дає квадрат евклідової відстані, `cosine` дає 1 − косинусна подібність, тому відстані з різних колекцій між собою не порівнюються. Аргумент `--json` дає вивід у JSON.
 
@@ -200,15 +200,8 @@ python -m src.evaluation.run_experiments
 python -m src.evaluation.run_experiments --configs tests/collection-configs/default.json --collection books_default
 ```
 
-Результати записуються в `tests/experiments/<колекція>/recall@k.json` і `tests/experiments/summary.json`, опис і зведені таблиці в [tests/experiments/README.md](tests/experiments/README.md). На оцінювальному наборі базова конфігурація Chroma дає Recall@5 = Recall@10 = 0,86 за чанком і 0,95 за книжкою, що збігається з точним пошуком.
-
-Перевірка контрактів адаптерів (потрібна побудована колекція `books_default`):
-
-```powershell
-python -m unittest tests.test_contracts
-```
-
-hnswlib на Windows не записує файли індексу за шляхом з кирилицею, тому скрипти слід запускати з кореня репозиторію: адаптер передає в Chroma відносний шлях `data/index/chroma`.
+Результати записуються в `tests/experiments/<колекція>/recall@k.json`. 
+Для подальших робіт обрано `books_cosine_accurate`: її recall вищий і збігається з точним пошуком.
 
 ## Структура репозиторію
 
@@ -224,7 +217,6 @@ rag-project-sydorenko/
 │   └── settings.py  спільні налаштування (модель, шляхи)
 ├── tests/
 │   ├── eval-set.jsonl      оцінювальний набір (пояснення в eval-set.md)
-│   ├── test_contracts.py   перевірка контрактів адаптерів
 │   ├── collection-configs/ конфігурації колекцій Chroma
 │   └── experiments/        результати експериментів
 ├── models/          кеш моделі ембедингів (не в git)

@@ -41,7 +41,6 @@ def run(configs: list[Path], ks: list[int], eval_path: Path, persist_dir: Path, 
         top = max(map(key, summary))
         best[k] = [r["config"] for r in summary if key(r) == top]
     result = {"eval_set": str(eval_path), "queries": queries, "ks": ks, "results": summary, "best": best}
-    (out_dir / "summary.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     return result
 
 
