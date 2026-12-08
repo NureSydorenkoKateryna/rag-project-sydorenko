@@ -3,7 +3,7 @@ import json
 import time
 from pathlib import Path
 
-from src.retrieval.search import Retriever, make_retriever
+from src.retrieval.dense import Retriever, make_retriever
 from src.settings import CHROMA_DIR, DEFAULT_COLLECTION, EVAL_SET_PATH
 
 

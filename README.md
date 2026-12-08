@@ -178,10 +178,10 @@ python -m src.indexing.build_index --config tests/collection-configs/cosine_accu
 Пошук найближчих чанків за запитом (k та колекція задаються аргументами):
 
 ```powershell
-python -m src.retrieval.search "boy wizard goes to a school of magic" -k 5 --collection books_cosine_accurate
+python -m src.retrieval.dense "boy wizard goes to a school of magic" -k 5 --collection books_cosine_accurate
 ```
 
-Без аргументу `--collection` використовується `books_default` (значення з `src/settings.py`).
+Без аргументу `--collection` використовується `books_cosine_accurate` (значення з `src/settings.py`).
 
 Результати впорядковані за зростанням відстані (менше значення означає ближчий чанк), для кожного виводяться `chunk_id`, `doc_id`, відстань і назва книжки. Шкала відстані залежить від метрики колекції: `l2` дає квадрат евклідової відстані, `cosine` дає 1 − косинусна подібність, тому відстані з різних колекцій між собою не порівнюються. Аргумент `--json` дає вивід у JSON.
 

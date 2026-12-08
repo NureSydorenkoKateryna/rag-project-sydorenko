@@ -5,7 +5,7 @@ from pathlib import Path
 
 from src.embeddings.sentence_transformer import SentenceTransformerEmbedder
 from src.evaluation.recall import evaluate, load_eval_set
-from src.retrieval.search import Retriever
+from src.retrieval.dense import Retriever
 from src.settings import CHROMA_DIR, COLLECTION_CONFIGS_DIR, EVAL_SET_PATH, EXPERIMENTS_DIR
 from src.vectorstore.chroma_store import ChromaVectorStore
 
