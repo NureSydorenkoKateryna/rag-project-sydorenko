@@ -3,9 +3,12 @@ from dataclasses import dataclass, field
 from typing import Sequence
 
 from src.generation.prompt import NOT_ENOUGH, Source
+from src.settings import GENERATION_MAX_BOOKS
 
 CITATION = re.compile(r"\[\s*(\d+(?:\s*,\s*\d+)*)\s*\]")
 BOOK_LINE = re.compile(r"^\W*\d+\.\s+\S")
+# рядки з подробицями про книжку: цитата в них не зобов'язує повторювати назву
+DETAIL_LINE = re.compile(r"^\W*(about|author|year)\b", re.IGNORECASE)
 
 
 @dataclass
@@ -33,10 +36,17 @@ def validate(text: str, sources: Sequence[Source]) -> Validation:
     unknown = [n for n in result.cited if n not in titles]
     if unknown:
         result.errors.append(f"cited numbers that are not among the sources: {unknown}")
-    # рядок з назвою книжки має посилатися на джерело саме цієї книжки
-    for line in filter(BOOK_LINE.match, text.splitlines()):
+    lines = text.splitlines()
+    # кожна запропонована книжка це окремий номер джерела або окремий пункт списку
+    books = max(len(result.cited), sum(1 for line in lines if BOOK_LINE.match(line)))
+    if books > GENERATION_MAX_BOOKS:
+        result.errors.append(f"too many books: {books}, the limit is {GENERATION_MAX_BOOKS}")
+    # рядок з цитатою (нумерований чи ні) має називати книжку саме цього джерела
+    for line in lines:
+        if DETAIL_LINE.match(line):
+            continue
         numbers = parse_citations(line)
-        if not numbers:
+        if not numbers and BOOK_LINE.match(line):
             result.errors.append(f"no citation after the title: {line.strip()[:80]}")
         for n in numbers:
             if n in titles and titles[n].casefold() not in line.casefold():
