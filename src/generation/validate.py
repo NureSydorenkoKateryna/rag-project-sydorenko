@@ -1,19 +1,23 @@
-import re
+import json
 from dataclasses import dataclass, field
-from typing import Sequence
+from typing import Any, Sequence
 
-from src.generation.prompt import NOT_ENOUGH, Source
+from src.generation.prompt import Source
 from src.settings import GENERATION_MAX_BOOKS
 
-CITATION = re.compile(r"\[\s*(\d+(?:\s*,\s*\d+)*)\s*\]")
-BOOK_LINE = re.compile(r"^\W*\d+\.\s+\S")
-# рядки з подробицями про книжку: цитата в них не зобов'язує повторювати назву
-DETAIL_LINE = re.compile(r"^\W*(about|author|year)\b", re.IGNORECASE)
+RESULTS = ("found", "no_relevant", "too_vague")
+
+
+@dataclass
+class Choice:
+    rank: int  # місце у відповіді моделі, 1 = найкращий збіг
+    source: Source
 
 
 @dataclass
 class Validation:
-    cited: list[int] = field(default_factory=list)
+    choices: list[Choice] = field(default_factory=list)
+    result: str = ""
     errors: list[str] = field(default_factory=list)
 
     @property
@@ -21,34 +25,46 @@ class Validation:
         return not self.errors
 
 
-def parse_citations(text: str) -> list[int]:
-    numbers = [int(n) for group in CITATION.findall(text) for n in group.split(",")]
-    return list(dict.fromkeys(numbers))
+def same_title(a: str, b: str) -> bool:
+    return " ".join(a.split()).casefold() == " ".join(b.split()).casefold()
 
 
 def validate(text: str, sources: Sequence[Source]) -> Validation:
-    if text.strip() == NOT_ENOUGH:
-        return Validation()
-    titles = {s.number: str(s.chunks[0].metadata.get("title", "")) for s in sources}
-    result = Validation(cited=parse_citations(text))
-    if not result.cited:
-        result.errors.append("the answer has no citations")
-    unknown = [n for n in result.cited if n not in titles]
-    if unknown:
-        result.errors.append(f"cited numbers that are not among the sources: {unknown}")
-    lines = text.splitlines()
-    # кожна запропонована книжка це окремий номер джерела або окремий пункт списку
-    books = max(len(result.cited), sum(1 for line in lines if BOOK_LINE.match(line)))
-    if books > GENERATION_MAX_BOOKS:
-        result.errors.append(f"too many books: {books}, the limit is {GENERATION_MAX_BOOKS}")
-    # рядок з цитатою (нумерований чи ні) має називати книжку саме цього джерела
-    for line in lines:
-        if DETAIL_LINE.match(line):
+    try:
+        data: Any = json.loads(text)
+    except json.JSONDecodeError as e:
+        return Validation(errors=[f"the answer is not valid JSON: {e.msg}"])
+    if not isinstance(data, dict) or not isinstance(data.get("books"), list):
+        return Validation(errors=['the answer must be an object with the list "books"'])
+    items = data["books"]
+    errors: list[str] = []
+    result = data.get("result")
+    if result not in RESULTS:
+        errors.append(f'"result" must be one of {list(RESULTS)}, got {result!r}')
+    elif result == "found" and not items:
+        errors.append('"result" is "found", but "books" is empty')
+    elif result != "found" and items:
+        errors.append(f'"result" is "{result}", so "books" must be []')
+    if len(items) > GENERATION_MAX_BOOKS:
+        errors.append(f"too many books: {len(items)}, the limit is {GENERATION_MAX_BOOKS}")
+    by_number = {s.number: s for s in sources}
+    choices: list[Choice] = []
+    for i, item in enumerate(items):
+        where = f"books[{i}]"
+        if (not isinstance(item, dict) or not isinstance(item.get("source"), int) or isinstance(item.get("source"), bool)
+                or not isinstance(item.get("title"), str)):
+            errors.append(f'{where} must have an integer "source" and a string "title"')
             continue
-        numbers = parse_citations(line)
-        if not numbers and BOOK_LINE.match(line):
-            result.errors.append(f"no citation after the title: {line.strip()[:80]}")
-        for n in numbers:
-            if n in titles and titles[n].casefold() not in line.casefold():
-                result.errors.append(f"[{n}] is the book '{titles[n]}', but the line says: {line.strip()[:80]}")
-    return result
+        source = by_number.get(item["source"])
+        if source is None:
+            errors.append(f"{where}: source {item['source']} is not among the sources {sorted(by_number)}")
+            continue
+        title = str(source.chunks[0].metadata.get("title", ""))
+        if not same_title(item["title"], title):
+            errors.append(f'{where}: source [{item["source"]}] is "{title}", got "{item["title"]}"')
+            continue
+        if any(c.source.number == source.number for c in choices):
+            errors.append(f"{where}: source [{source.number}] is used more than once")
+            continue
+        choices.append(Choice(len(choices) + 1, source))
+    return Validation(choices, result or "", errors)

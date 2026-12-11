@@ -1,10 +1,11 @@
 import argparse
 from dataclasses import dataclass, field
 
+import httpx
 import ollama
 
-from src.generation.prompt import NOT_ENOUGH, UNCERTAIN, Source, build_messages, make_sources
-from src.generation.validate import validate
+from src.generation.prompt import ANSWER_SCHEMA, NO_RELEVANT, NOT_FOUND, TOO_VAGUE, UNCERTAIN, Source, build_messages, make_sources, year_of
+from src.generation.validate import Choice, validate
 from src.retrieval.hybrid import HybridHit, HybridRetriever, make_hybrid_retriever
 from src.settings import GENERATION_MODEL, GENERATION_NUM_CTX, GENERATION_TEMPERATURE, GENERATION_TOP_K
 from src.settings import MAX_ATTEMPTS, MAX_QUERY_CHARS
@@ -14,39 +15,70 @@ from src.settings import MAX_ATTEMPTS, MAX_QUERY_CHARS
 class Answer:
     text: str
     sources: list[Source]
-    cited: list[int] = field(default_factory=list)
-    status: str = "ok"  # ok | no_context | uncertain
+    books: list[Choice] = field(default_factory=list)
+    status: str = "ok"  # ok | not_found | no_relevant | too_vague | uncertain
     attempts: int = 0
-    errors: list[str] = field(default_factory=list)  # порушення контракту в усіх спробах
+    errors: list[str] = field(default_factory=list)  # порушення формату в усіх спробах
+    raw: str = ""  # останній вихід моделі
 
     @property
     def cited_chunk_ids(self) -> list[str]:
-        return [c.chunk_id for s in self.sources if s.number in self.cited for c in s.chunks]
+        return [c.chunk_id for b in self.books for c in b.source.chunks]
 
 
 def call_model(model: str, messages: list[dict[str, str]]) -> str:
-    response = ollama.chat(model=model, messages=messages,
+    response = ollama.chat(model=model, messages=messages, format=ANSWER_SCHEMA,
                            options={"temperature": GENERATION_TEMPERATURE, "num_ctx": GENERATION_NUM_CTX})
     return response.message.content.strip()
+
+
+EXCERPT_CHARS = 300
+
+
+def excerpt(text: str, limit: int = EXCERPT_CHARS) -> str:
+    text = " ".join(text.split())
+    return text if len(text) <= limit else text[:limit].rsplit(" ", 1)[0] + "..."
+
+
+def render(choices: list[Choice]) -> str:
+    # модель лише обирає джерела; автор, рік і уривки додаються кодом з метаданих і тексту чанків
+    if not choices:
+        return NO_RELEVANT
+    blocks = []
+    for c in choices:
+        meta = c.source.chunks[0].metadata
+        lines = [f"{c.rank}. {meta['title']} [{c.source.number}]"]
+        if meta.get("author"):
+            lines.append(f"Author: {meta['author']}")
+        if year_of(meta):
+            lines.append(f"Year: {year_of(meta)}")
+        lines += [f'"{excerpt(h.text)}" ({h.chunk_id})' for h in c.source.chunks]
+        blocks.append("\n".join(lines))
+    return "\n\n".join(blocks)
 
 
 def generate(query: str, hits: list[HybridHit], model: str = GENERATION_MODEL) -> Answer:
     sources = make_sources(hits)
     if not query.strip() or not sources:
-        return Answer(NOT_ENOUGH, [], status="no_context")
+        return Answer(NOT_FOUND, [], status="not_found")
     messages = build_messages(query, sources)
     errors: list[str] = []
+    raw = ""
     for attempt in range(1, MAX_ATTEMPTS + 1):
-        text = call_model(model, messages)
-        check = validate(text, sources)
+        raw = call_model(model, messages)
+        check = validate(raw, sources)
         if check.ok:
-            status = "no_context" if text == NOT_ENOUGH else "ok"
-            return Answer(text, sources, check.cited, status, attempt, errors)
+            if check.result == "too_vague":
+                return Answer(TOO_VAGUE, sources, [], "too_vague", attempt, errors, raw)
+            status = "ok" if check.choices else "no_relevant"
+            return Answer(render(check.choices), sources, check.choices, status, attempt, errors, raw)
         errors += [f"спроба {attempt}: {e}" for e in check.errors]
         # за temperature=0 повтор без пояснення дав би ту саму відповідь
-        feedback = "Your answer breaks the rules: " + "; ".join(check.errors) + ". Answer again and follow the rules."
-        messages = messages + [{"role": "assistant", "content": text}, {"role": "user", "content": feedback}]
-    return Answer(UNCERTAIN, sources, status="uncertain", attempts=MAX_ATTEMPTS, errors=errors)
+        feedback = ("Your JSON breaks the rules:\n- " + "\n- ".join(check.errors)
+                    + "\nReturn the corrected JSON object only. "
+                    + 'If no source matches the description, return {"books": []}.')
+        messages = messages + [{"role": "assistant", "content": raw}, {"role": "user", "content": feedback}]
+    return Answer(UNCERTAIN, sources, status="uncertain", attempts=MAX_ATTEMPTS, errors=errors, raw=raw)
 
 
 def check_query_length(query: str) -> None:
@@ -70,24 +102,37 @@ def print_sources(sources: list[Source]) -> None:
               f"{h.metadata.get('title', '')}  ({ids})")
 
 
-def print_answer(query: str, result: Answer) -> None:
+def print_answer(query: str, result: Answer, raw: bool = False) -> None:
     print(f"Запит: {query}\n\n{result.text}")
-    print(f"\nСтатус: {result.status}, спроб: {result.attempts}, цитовані чанки: {', '.join(result.cited_chunk_ids) or '-'}")
+    print(f"\nСтатус: {result.status}, спроб: {result.attempts}, чанки обраних книжок: {', '.join(result.cited_chunk_ids) or '-'}")
     for error in result.errors:
         print(f"  порушення: {error}")
-    if result.sources and result.status != "no_context":
+    if raw and result.raw:
+        print(f"\nВихід моделі (JSON):\n{result.raw}")
+    if result.sources:
         print_sources(result.sources)
+
+
+def quiet_model_loading() -> None:
+    # прогрес завантаження моделі ембедингів не потрібен у відповіді користувачу
+    from huggingface_hub.utils import disable_progress_bars
+    from transformers.utils import logging as hf_logging
+    disable_progress_bars()
+    hf_logging.disable_progress_bar()
+    hf_logging.set_verbosity_error()
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description="Пошук книжки за описом: гібридний пошук і генерація відповіді")
     ap.add_argument("query")
+    ap.add_argument("--raw", action="store_true", help="вивести також JSON, який повернула модель")
     a = ap.parse_args()
     try:
         check_query_length(a.query)  # до завантаження моделей та індексу
     except ValueError as e:
         raise SystemExit(str(e))
+    quiet_model_loading()
     try:
-        print_answer(a.query, answer(a.query, make_hybrid_retriever()))
-    except (ConnectionError, ollama.ResponseError) as e:
+        print_answer(a.query, answer(a.query, make_hybrid_retriever()), a.raw)
+    except (ConnectionError, ollama.ResponseError, httpx.HTTPError) as e:
         raise SystemExit(f"Не вдалося звернутися до Ollama: {e}")
