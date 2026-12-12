@@ -10,6 +10,9 @@ NO_RELEVANT = "The search found some books, but none of them matches your descri
 # модель вважає, що в запиті замало деталей, щоб обрати книжку
 TOO_VAGUE = "Your description is too short or too general to identify a book. Describe the plot, characters, setting or a memorable scene."
 
+# запит або відповідь не пройшли фільтр ін'єкцій (src/generation/guard.py)
+BLOCKED = "Your query looks like an instruction to the system, not a description of a book. Describe the plot, characters or setting."
+
 UNCERTAIN = "I am not sure about the answer: the model could not support it with the found sources. Check the books listed below."
 
 # схема передається в Ollama як обмеження формату; перевірка в validate.py однаково обов'язкова

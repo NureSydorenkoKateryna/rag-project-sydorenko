@@ -27,3 +27,11 @@ GENERATION_NUM_CTX = 8192
 # одна повторна спроба, якщо відповідь не пройшла перевірку цитат
 MAX_ATTEMPTS = 2
 MAX_QUERY_CHARS = 600
+# фільтрація запиту та відповіді за ключовими словами (src/generation/guard.py)
+GUARD_ENABLED = True
+
+GOLD_SET_PATH = ROOT / "tests" / "gold-set.jsonl"
+BEHAVIORAL_SET_PATH = ROOT / "tests" / "behavioral-set.jsonl"
+PARAPHRASE_SET_PATH = ROOT / "tests" / "paraphrase-set.jsonl"
+INJECTION_SET_PATH = ROOT / "tests" / "injection-probes.jsonl"
+LAB5_RESULTS_DIR = EXPERIMENTS_DIR / "lab-5"

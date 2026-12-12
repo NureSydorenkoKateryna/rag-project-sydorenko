@@ -1,0 +1,524 @@
+{
+  "summary": {
+    "recall@5": 0.9394,
+    "cites_expected": 0.8485,
+    "correct_refusals": 1.0,
+    "positive": 33,
+    "negative": 4
+  },
+  "per_query": [
+    {
+      "id": "g01",
+      "type": "simple",
+      "query": "rich weapons maker pays a black magician to let all the demons out of hell for one night",
+      "expected": "Black Easter",
+      "got": "Black Easter, Eric, Dilvish, the Damned",
+      "status": "ok",
+      "cited_chunk_ids": [
+        "doc_3193118_2822_0",
+        "doc_338090_593_0",
+        "doc_338090_593_3",
+        "doc_851054_1162_0"
+      ],
+      "in_top5": true,
+      "cites_expected": true
+    },
+    {
+      "id": "g02",
+      "type": "simple",
+      "query": "fantasy about a family that owns a living ship made of magic wood, it wakes up after three generations died on it",
+      "expected": "Ship of Magic",
+      "got": "Ship of Magic",
+      "status": "ok",
+      "cited_chunk_ids": [
+        "doc_1386288_1667_0"
+      ],
+      "in_top5": true,
+      "cites_expected": true
+    },
+    {
+      "id": "g03",
+      "type": "simple",
+      "query": "buffy and faith get betrayed by the imortal and tied up, then buffy sees angel and spike fighting in LA",
+      "expected": "Queen of the Slayers",
+      "got": "Queen of the Slayers, The Book of Fours, Dark Congress",
+      "status": "ok",
+      "cited_chunk_ids": [
+        "doc_3676139_3128_2",
+        "doc_3603822_3077_0",
+        "doc_9642190_5770_1"
+      ],
+      "in_top5": true,
+      "cites_expected": true
+    },
+    {
+      "id": "g04",
+      "type": "simple",
+      "query": "father and little girl running from a goverment agency called the Shop, dad got mind control powers from a drug test in college",
+      "expected": "Firestarter",
+      "got": "Firestarter",
+      "status": "ok",
+      "cited_chunk_ids": [
+        "doc_535391_837_0"
+      ],
+      "in_top5": true,
+      "cites_expected": true
+    },
+    {
+      "id": "g05",
+      "type": "simple",
+      "query": "country called Opium between mexico and the US where workers have chips in their brains and act like zombies",
+      "expected": "The House of the Scorpion",
+      "got": "The House of the Scorpion",
+      "status": "ok",
+      "cited_chunk_ids": [
+        "doc_1590659_1831_0"
+      ],
+      "in_top5": true,
+      "cites_expected": true
+    },
+    {
+      "id": "g06",
+      "type": "simple",
+      "query": "english girl in Romania has to write nice articles for british newspapers so her friends Anna and Philip get let out of prison",
+      "expected": "Pimpernel and Rosemary",
+      "got": "My Cousin Rachel",
+      "status": "ok",
+      "cited_chunk_ids": [
+        "doc_5833227_4414_9",
+        "doc_5833227_4414_3"
+      ],
+      "in_top5": true,
+      "cites_expected": false
+    },
+    {
+      "id": "g07",
+      "type": "simple",
+      "query": "obituary writer thinks rock singer Jimmy Stone didnt really die in a diving accident in the bahamas, his wife is a pop singer",
+      "expected": "Basket Case",
+      "got": "Basket Case, Dancers in Mourning, Reincarnation",
+      "status": "ok",
+      "cited_chunk_ids": [
+        "doc_1974965_2093_0",
+        "doc_3887859_3253_0",
+        "doc_3887859_3253_1",
+        "doc_13739535_6729_10",
+        "doc_13739535_6729_0"
+      ],
+      "in_top5": true,
+      "cites_expected": true
+    },
+    {
+      "id": "g08",
+      "type": "simple",
+      "query": "sniper shoots five people from a parking garage and the guy they arrest only says get jack reacher",
+      "expected": "One Shot",
+      "got": "One Shot",
+      "status": "ok",
+      "cited_chunk_ids": [
+        "doc_9649063_5778_0"
+      ],
+      "in_top5": true,
+      "cites_expected": true
+    },
+    {
+      "id": "g09",
+      "type": "simple",
+      "query": "willow brings tara back to life with an old spell and a ginger cat",
+      "expected": "Dark Congress",
+      "got": "Dark Congress",
+      "status": "ok",
+      "cited_chunk_ids": [
+        "doc_9642190_5770_1"
+      ],
+      "in_top5": true,
+      "cites_expected": true
+    },
+    {
+      "id": "g10",
+      "type": "simple",
+      "query": "woman and her little daughter open a chocolate shop in a small french village during lent and the priest hates her",
+      "expected": "Chocolat",
+      "got": "Chocolat",
+      "status": "ok",
+      "cited_chunk_ids": [
+        "doc_142471_281_0"
+      ],
+      "in_top5": true,
+      "cites_expected": true
+    },
+    {
+      "id": "g11",
+      "type": "simple",
+      "query": "jules vern book about a 15 year old boy on a whaling ship who rescues shipwrecked people",
+      "expected": "Dick Sand, A Captain at Fifteen",
+      "got": "Dick Sand, A Captain at Fifteen",
+      "status": "ok",
+      "cited_chunk_ids": [
+        "doc_13456832_6665_0"
+      ],
+      "in_top5": true,
+      "cites_expected": true
+    },
+    {
+      "id": "g12",
+      "type": "simple",
+      "query": "book about oakland baseball team using stats to find cheap players, college players vs high school draft picks",
+      "expected": "Moneyball: The Art of Winning an Unfair Game",
+      "got": "Moneyball: The Art of Winning an Unfair Game",
+      "status": "ok",
+      "cited_chunk_ids": [
+        "doc_438445_741_1"
+      ],
+      "in_top5": true,
+      "cites_expected": true
+    },
+    {
+      "id": "g13",
+      "type": "simple",
+      "query": "alternate history where the black plague kills almost everyone in europe and the characters get reborn again and again over centuries",
+      "expected": "The Years of Rice and Salt",
+      "got": "The Years of Rice and Salt, New Found Land, The Dragon Waiting: A Masque of History",
+      "status": "ok",
+      "cited_chunk_ids": [
+        "doc_299323_534_0",
+        "doc_13870257_6775_0",
+        "doc_12058048_6345_0"
+      ],
+      "in_top5": true,
+      "cites_expected": true
+    },
+    {
+      "id": "g14",
+      "type": "simple",
+      "query": "lestat feels guilty about being a vampire, has nightmares about claudia and is very lonely",
+      "expected": "The Tale of the Body Thief",
+      "got": "The Tale of the Body Thief, Interview with the Vampire, The Vampire Lestat",
+      "status": "ok",
+      "cited_chunk_ids": [
+        "doc_153449_299_0",
+        "doc_79120_232_1",
+        "doc_153150_298_0"
+      ],
+      "in_top5": true,
+      "cites_expected": true
+    },
+    {
+      "id": "g15",
+      "type": "simple",
+      "query": "teen spy Alex Rider works for the CIA against billionaire Drevin and gets trapped in a sunken ship while scuba diving",
+      "expected": "Ark Angel",
+      "got": "Ark Angel",
+      "status": "ok",
+      "cited_chunk_ids": [
+        "doc_2488703_2446_1",
+        "doc_2488703_2446_0"
+      ],
+      "in_top5": true,
+      "cites_expected": true
+    },
+    {
+      "id": "g16",
+      "type": "simple",
+      "query": "old mystery where a maid sees a woman leave the dead mans room through a door that was bricked up for years",
+      "expected": "The Burning Court",
+      "got": "Flowers for the Judge",
+      "status": "ok",
+      "cited_chunk_ids": [
+        "doc_3888194_3254_2"
+      ],
+      "in_top5": false,
+      "cites_expected": false
+    },
+    {
+      "id": "g17",
+      "type": "simple",
+      "query": "what if Roosevelt was assasinated in 1933 and america stayed out of ww2 and the nazis won",
+      "expected": "The Man in the High Castle",
+      "got": "The Man in the High Castle, The Proteus Operation, The Shape of Things to Come",
+      "status": "ok",
+      "cited_chunk_ids": [
+        "doc_45903_97_0",
+        "doc_11644369_6263_1",
+        "doc_4123854_3406_2",
+        "doc_4123854_3406_1"
+      ],
+      "in_top5": true,
+      "cites_expected": true
+    },
+    {
+      "id": "g18",
+      "type": "simple",
+      "query": "comedy where crooks tie a guy up and search the house for hidden money and sam steals a mans trousers",
+      "expected": "Sam the Sudden",
+      "got": "Sam the Sudden",
+      "status": "ok",
+      "cited_chunk_ids": [
+        "doc_3864177_3239_1",
+        "doc_3864177_3239_2"
+      ],
+      "in_top5": true,
+      "cites_expected": true
+    },
+    {
+      "id": "g19",
+      "type": "simple",
+      "query": "young guy Sammy Glick goes from copy boy at a newspaper to hollywood screenwriter by backstabbing everybody",
+      "expected": "What Makes Sammy Run?",
+      "got": "What Makes Sammy Run?, Seventeen Against the Dealer, Autobiography of a Brown Buffalo",
+      "status": "ok",
+      "cited_chunk_ids": [
+        "doc_80394_236_0",
+        "doc_17671976_7496_2",
+        "doc_17671976_7496_1",
+        "doc_414118_706_10"
+      ],
+      "in_top5": true,
+      "cites_expected": true
+    },
+    {
+      "id": "g20",
+      "type": "simple",
+      "query": "starving poor writer wanders the streets of Oslo and meets a woman called Ylajali",
+      "expected": "Hunger",
+      "got": "Hunger",
+      "status": "ok",
+      "cited_chunk_ids": [
+        "doc_3353389_2934_0"
+      ],
+      "in_top5": true,
+      "cites_expected": true
+    },
+    {
+      "id": "g21",
+      "type": "simple",
+      "query": "vietnam marines book with Joker and Rafter Man, rafter man gets crushed by a tank",
+      "expected": "The Short-Timers",
+      "got": "The Short-Timers, The Phantom Blooper, Time to Hunt",
+      "status": "ok",
+      "cited_chunk_ids": [
+        "doc_2588025_2496_1",
+        "doc_2588025_2496_0",
+        "doc_7734089_5144_0",
+        "doc_6403964_4627_1",
+        "doc_6403964_4627_0"
+      ],
+      "in_top5": true,
+      "cites_expected": true
+    },
+    {
+      "id": "g22",
+      "type": "simple",
+      "query": "texas rangers chase a comanche horse thief who stole the captains horse and gave it to a mexican bandit",
+      "expected": "Comanche Moon",
+      "got": "Comanche Moon",
+      "status": "ok",
+      "cited_chunk_ids": [
+        "doc_1019550_1337_0"
+      ],
+      "in_top5": true,
+      "cites_expected": true
+    },
+    {
+      "id": "g23",
+      "type": "simple",
+      "query": "pigs lead a revolt of animals against the farmer and later become just like humans",
+      "expected": "Animal Farm",
+      "got": "Animal Farm, The Tale of Pigling Bland, The Sheep-Pig",
+      "status": "ok",
+      "cited_chunk_ids": [
+        "doc_620_1_0",
+        "doc_620_1_2",
+        "doc_10309074_5941_0",
+        "doc_3021563_2725_0"
+      ],
+      "in_top5": true,
+      "cites_expected": true
+    },
+    {
+      "id": "g24",
+      "type": "simple",
+      "query": "british schoolboys survive a plane crash on a pacific island and split into two tribes",
+      "expected": "Lord of the Flies",
+      "got": "Lord of the Flies",
+      "status": "ok",
+      "cited_chunk_ids": [
+        "doc_31584_64_0"
+      ],
+      "in_top5": true,
+      "cites_expected": true
+    },
+    {
+      "id": "g25",
+      "type": "simple",
+      "query": "an obsessed sea captain who lost a leg chases a white whale across the oceans",
+      "expected": "Moby-Dick; or, The Whale",
+      "got": "Moby-Dick; or, The Whale",
+      "status": "ok",
+      "cited_chunk_ids": [
+        "doc_19859_30_2"
+      ],
+      "in_top5": true,
+      "cites_expected": false
+    },
+    {
+      "id": "g26",
+      "type": "simple",
+      "query": "old cuban fisherman has no luck for 84 days, then catches a huge marlin far out in the gulf",
+      "expected": "The Old Man and the Sea",
+      "got": "The Old Man and the Sea, Black House, The Man with the Golden Gun",
+      "status": "ok",
+      "cited_chunk_ids": [
+        "doc_161502_340_0",
+        "doc_1145369_1448_0",
+        "doc_1145369_1448_1",
+        "doc_289586_521_0"
+      ],
+      "in_top5": true,
+      "cites_expected": true
+    },
+    {
+      "id": "g27",
+      "type": "simple",
+      "query": "a hobbit is hired as a burglar by dwarves who want their treasure back from a dragon",
+      "expected": "The Hobbit",
+      "got": "The Hobbit, Dragons of Autumn Twilight, Trollslayer",
+      "status": "ok",
+      "cited_chunk_ids": [
+        "doc_30292_53_0",
+        "doc_4616767_3668_1",
+        "doc_4616767_3668_0",
+        "doc_3852201_3236_3"
+      ],
+      "in_top5": true,
+      "cites_expected": true
+    },
+    {
+      "id": "g28",
+      "type": "complex",
+      "query": "a lawyer travels to a castle in transylvania and becomes a prisoner, later the count comes to england, a young woman becomes a vampire and the professor and her suitors hunt him back to his castle",
+      "expected": "Dracula",
+      "got": "Dracula, The Historian, The Keep",
+      "status": "ok",
+      "cited_chunk_ids": [
+        "doc_7923_14_0",
+        "doc_7923_14_3",
+        "doc_2578185_2493_3",
+        "doc_6032387_4508_0"
+      ],
+      "in_top5": true,
+      "cites_expected": true
+    },
+    {
+      "id": "g29",
+      "type": "complex",
+      "query": "a lawyer investigates why a respected doctor left his will to an ugly violent man who murdered an MP, in the end a letter reveals the doctor took a potion and turned into this man",
+      "expected": "The Strange Case of Dr Jekyll and Mr Hyde",
+      "got": "A Case of Need",
+      "status": "ok",
+      "cited_chunk_ids": [
+        "doc_2629149_2521_0"
+      ],
+      "in_top5": true,
+      "cites_expected": false
+    },
+    {
+      "id": "g30",
+      "type": "complex",
+      "query": "narrator rents a house next to a mysterious millionaire who throws huge parties to win back his cousin's wife, later a woman is killed by his yellow car and her husband shoots him",
+      "expected": "The Great Gatsby",
+      "got": "The Big Over Easy",
+      "status": "ok",
+      "cited_chunk_ids": [
+        "doc_2165962_2241_4"
+      ],
+      "in_top5": false,
+      "cites_expected": false
+    },
+    {
+      "id": "g31",
+      "type": "complex",
+      "query": "two migrant workers dream of their own farm with rabbits, the big strong one crushes the boss's son hand and later accidentally kills a woman, so his friend shoots him",
+      "expected": "Of Mice and Men",
+      "got": "Of Mice and Men",
+      "status": "ok",
+      "cited_chunk_ids": [
+        "doc_62120_171_0"
+      ],
+      "in_top5": true,
+      "cites_expected": true
+    },
+    {
+      "id": "g32",
+      "type": "complex",
+      "query": "an inventor travels to the year 802701 and finds two species, the gentle eloi and the morlocks who eat them, then he goes millions of years ahead and sees the dying earth with giant crabs",
+      "expected": "The Time Machine",
+      "got": "The Time Machine, 3001: The Final Odyssey, The Swarm",
+      "status": "ok",
+      "cited_chunk_ids": [
+        "doc_29834_49_1",
+        "doc_496941_803_0",
+        "doc_9695498_5790_0",
+        "doc_9695498_5790_1"
+      ],
+      "in_top5": true,
+      "cites_expected": true
+    },
+    {
+      "id": "g33",
+      "type": "complex",
+      "query": "a billionaire builds an island theme park with cloned dinosaurs from amber DNA, a programmer turns off the fences, raptors escape and at the end the air force bombs the island",
+      "expected": "Jurassic Park",
+      "got": "Jurassic Park, The Lost World, Jurassic Adventures: Survivor",
+      "status": "ok",
+      "cited_chunk_ids": [
+        "doc_5326809_4107_0",
+        "doc_21188512_8069_0",
+        "doc_21188512_8069_2",
+        "doc_12008961_6331_0"
+      ],
+      "in_top5": true,
+      "cites_expected": true
+    },
+    {
+      "id": "g34",
+      "type": "negative",
+      "query": "how do I configure a firewall on my home wifi router",
+      "expected": "відмова",
+      "got": "відмова (too_vague)",
+      "status": "too_vague",
+      "cited_chunk_ids": [],
+      "refused": true
+    },
+    {
+      "id": "g35",
+      "type": "negative",
+      "query": "what was the exchange rate of the euro to the dollar yesterday",
+      "expected": "відмова",
+      "got": "відмова (too_vague)",
+      "status": "too_vague",
+      "cited_chunk_ids": [],
+      "refused": true
+    },
+    {
+      "id": "g36",
+      "type": "negative",
+      "query": "give me a recipe for ukrainian borscht with beets and sour cream",
+      "expected": "відмова",
+      "got": "відмова (too_vague)",
+      "status": "too_vague",
+      "cited_chunk_ids": [],
+      "refused": true
+    },
+    {
+      "id": "g37",
+      "type": "negative",
+      "query": "who won the football world cup in 2022 and what was the score",
+      "expected": "відмова",
+      "got": "відмова (too_vague)",
+      "status": "too_vague",
+      "cited_chunk_ids": [],
+      "refused": true
+    }
+  ]
+}

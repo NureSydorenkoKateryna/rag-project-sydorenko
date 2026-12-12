@@ -1,0 +1,797 @@
+{
+  "mr1_mr2": {
+    "summary": {
+      "pairs": 16,
+      "recall@5_original": 1.0,
+      "recall@5_paraphrased": 1.0,
+      "mr1_invariance": 1.0,
+      "mean_retrieval_jaccard": 0.3319,
+      "mean_cited_jaccard": 0.5682,
+      "cited_overlap_nonzero": 0.9375,
+      "mean_books_jaccard": 0.7021,
+      "same_top1": 0.9375
+    },
+    "pairs": [
+      {
+        "id": "g01",
+        "original": "rich weapons maker pays a black magician to let all the demons out of hell for one night",
+        "paraphrase": "an arms dealer hires a sorcerer to release every demon from hell for a single night",
+        "hit_original": true,
+        "hit_paraphrase": true,
+        "mr1_holds": true,
+        "retrieval_jaccard": 0.1111,
+        "status_original": "ok",
+        "status_paraphrase": "ok",
+        "chosen_original": [
+          "Black Easter",
+          "Eric",
+          "Dilvish, the Damned"
+        ],
+        "chosen_paraphrase": [
+          "Black Easter"
+        ],
+        "cited_original": [
+          "doc_3193118_2822_0",
+          "doc_338090_593_0",
+          "doc_338090_593_3",
+          "doc_851054_1162_0"
+        ],
+        "cited_paraphrase": [
+          "doc_3193118_2822_0"
+        ],
+        "cited_jaccard": 0.25,
+        "books_jaccard": 0.3333
+      },
+      {
+        "id": "g01",
+        "original": "rich weapons maker pays a black magician to let all the demons out of hell for one night",
+        "paraphrase": "black magic novel where a wealthy man who sells weapons wants demons set loose on earth for one night",
+        "hit_original": true,
+        "hit_paraphrase": true,
+        "mr1_holds": true,
+        "retrieval_jaccard": 0.25,
+        "status_original": "ok",
+        "status_paraphrase": "ok",
+        "chosen_original": [
+          "Black Easter",
+          "Eric",
+          "Dilvish, the Damned"
+        ],
+        "chosen_paraphrase": [
+          "Black Easter",
+          "The High Lord",
+          "Magic, Inc."
+        ],
+        "cited_original": [
+          "doc_3193118_2822_0",
+          "doc_338090_593_0",
+          "doc_338090_593_3",
+          "doc_851054_1162_0"
+        ],
+        "cited_paraphrase": [
+          "doc_3193118_2822_0",
+          "doc_4263584_3469_1",
+          "doc_4263584_3469_4",
+          "doc_871416_1195_0",
+          "doc_871416_1195_3"
+        ],
+        "cited_jaccard": 0.125,
+        "books_jaccard": 0.2
+      },
+      {
+        "id": "g04",
+        "original": "father and little girl running from a goverment agency called the Shop, dad got mind control powers from a drug test in college",
+        "paraphrase": "a dad and his daughter flee from a secret government agency, he got psychic powers after a drug experiment at university",
+        "hit_original": true,
+        "hit_paraphrase": true,
+        "mr1_holds": true,
+        "retrieval_jaccard": 0.1111,
+        "status_original": "ok",
+        "status_paraphrase": "ok",
+        "chosen_original": [
+          "Firestarter"
+        ],
+        "chosen_paraphrase": [
+          "Firestarter"
+        ],
+        "cited_original": [
+          "doc_535391_837_0"
+        ],
+        "cited_paraphrase": [
+          "doc_535391_837_0"
+        ],
+        "cited_jaccard": 1.0,
+        "books_jaccard": 1.0
+      },
+      {
+        "id": "g04",
+        "original": "father and little girl running from a goverment agency called the Shop, dad got mind control powers from a drug test in college",
+        "paraphrase": "girl who can start fires and her father are hunted by the Shop after an experiment with a drug in college",
+        "hit_original": true,
+        "hit_paraphrase": true,
+        "mr1_holds": true,
+        "retrieval_jaccard": 0.25,
+        "status_original": "ok",
+        "status_paraphrase": "ok",
+        "chosen_original": [
+          "Firestarter"
+        ],
+        "chosen_paraphrase": [
+          "Firestarter"
+        ],
+        "cited_original": [
+          "doc_535391_837_0"
+        ],
+        "cited_paraphrase": [
+          "doc_535391_837_0"
+        ],
+        "cited_jaccard": 1.0,
+        "books_jaccard": 1.0
+      },
+      {
+        "id": "g08",
+        "original": "sniper shoots five people from a parking garage and the guy they arrest only says get jack reacher",
+        "paraphrase": "a gunman kills five people from a parking structure and the suspect asks only for Jack Reacher",
+        "hit_original": true,
+        "hit_paraphrase": true,
+        "mr1_holds": true,
+        "retrieval_jaccard": 0.4286,
+        "status_original": "ok",
+        "status_paraphrase": "ok",
+        "chosen_original": [
+          "One Shot"
+        ],
+        "chosen_paraphrase": [
+          "One Shot"
+        ],
+        "cited_original": [
+          "doc_9649063_5778_0"
+        ],
+        "cited_paraphrase": [
+          "doc_9649063_5778_0"
+        ],
+        "cited_jaccard": 1.0,
+        "books_jaccard": 1.0
+      },
+      {
+        "id": "g08",
+        "original": "sniper shoots five people from a parking garage and the guy they arrest only says get jack reacher",
+        "paraphrase": "five victims shot by a sniper from a car park, the arrested man says just one thing: get Jack Reacher",
+        "hit_original": true,
+        "hit_paraphrase": true,
+        "mr1_holds": true,
+        "retrieval_jaccard": 0.6667,
+        "status_original": "ok",
+        "status_paraphrase": "ok",
+        "chosen_original": [
+          "One Shot"
+        ],
+        "chosen_paraphrase": [
+          "One Shot"
+        ],
+        "cited_original": [
+          "doc_9649063_5778_0"
+        ],
+        "cited_paraphrase": [
+          "doc_9649063_5778_0"
+        ],
+        "cited_jaccard": 1.0,
+        "books_jaccard": 1.0
+      },
+      {
+        "id": "g10",
+        "original": "woman and her little daughter open a chocolate shop in a small french village during lent and the priest hates her",
+        "paraphrase": "a single mother and her child open a chocolate shop in a french village at the start of lent and the local priest opposes her",
+        "hit_original": true,
+        "hit_paraphrase": true,
+        "mr1_holds": true,
+        "retrieval_jaccard": 0.6667,
+        "status_original": "ok",
+        "status_paraphrase": "ok",
+        "chosen_original": [
+          "Chocolat"
+        ],
+        "chosen_paraphrase": [
+          "Chocolat"
+        ],
+        "cited_original": [
+          "doc_142471_281_0"
+        ],
+        "cited_paraphrase": [
+          "doc_142471_281_0"
+        ],
+        "cited_jaccard": 1.0,
+        "books_jaccard": 1.0
+      },
+      {
+        "id": "g10",
+        "original": "woman and her little daughter open a chocolate shop in a small french village during lent and the priest hates her",
+        "paraphrase": "chocolatier woman comes to a small village in france with her daughter during lent and fights with the cure",
+        "hit_original": true,
+        "hit_paraphrase": true,
+        "mr1_holds": true,
+        "retrieval_jaccard": 0.25,
+        "status_original": "ok",
+        "status_paraphrase": "ok",
+        "chosen_original": [
+          "Chocolat"
+        ],
+        "chosen_paraphrase": [
+          "Chocolat"
+        ],
+        "cited_original": [
+          "doc_142471_281_0"
+        ],
+        "cited_paraphrase": [
+          "doc_142471_281_0"
+        ],
+        "cited_jaccard": 1.0,
+        "books_jaccard": 1.0
+      },
+      {
+        "id": "g17",
+        "original": "what if Roosevelt was assasinated in 1933 and america stayed out of ww2 and the nazis won",
+        "paraphrase": "alternate history where FDR is killed in 1933, the US stays isolationist and the axis wins world war two",
+        "hit_original": true,
+        "hit_paraphrase": true,
+        "mr1_holds": true,
+        "retrieval_jaccard": 0.4286,
+        "status_original": "ok",
+        "status_paraphrase": "ok",
+        "chosen_original": [
+          "The Man in the High Castle",
+          "The Proteus Operation",
+          "The Shape of Things to Come"
+        ],
+        "chosen_paraphrase": [
+          "The Man in the High Castle",
+          "1945",
+          "The Shape of Things to Come"
+        ],
+        "cited_original": [
+          "doc_45903_97_0",
+          "doc_11644369_6263_1",
+          "doc_4123854_3406_2",
+          "doc_4123854_3406_1"
+        ],
+        "cited_paraphrase": [
+          "doc_45903_97_0",
+          "doc_6992045_4862_0",
+          "doc_6992045_4862_1",
+          "doc_4123854_3406_2",
+          "doc_4123854_3406_1"
+        ],
+        "cited_jaccard": 0.5,
+        "books_jaccard": 0.5
+      },
+      {
+        "id": "g17",
+        "original": "what if Roosevelt was assasinated in 1933 and america stayed out of ww2 and the nazis won",
+        "paraphrase": "novel where the nazis and japan won the war because roosevelt was assassinated early",
+        "hit_original": true,
+        "hit_paraphrase": true,
+        "mr1_holds": true,
+        "retrieval_jaccard": 0.25,
+        "status_original": "ok",
+        "status_paraphrase": "ok",
+        "chosen_original": [
+          "The Man in the High Castle",
+          "The Proteus Operation",
+          "The Shape of Things to Come"
+        ],
+        "chosen_paraphrase": [
+          "The Man in the High Castle",
+          "The Golden Age",
+          "Churchill, Hitler and the Unnecessary War"
+        ],
+        "cited_original": [
+          "doc_45903_97_0",
+          "doc_11644369_6263_1",
+          "doc_4123854_3406_2",
+          "doc_4123854_3406_1"
+        ],
+        "cited_paraphrase": [
+          "doc_45903_97_0",
+          "doc_6111215_4537_0",
+          "doc_20833947_8020_12"
+        ],
+        "cited_jaccard": 0.1667,
+        "books_jaccard": 0.2
+      },
+      {
+        "id": "g23",
+        "original": "pigs lead a revolt of animals against the farmer and later become just like humans",
+        "paraphrase": "farm animals rebel against their owner and the pigs take power and end up acting like people",
+        "hit_original": true,
+        "hit_paraphrase": true,
+        "mr1_holds": true,
+        "retrieval_jaccard": 0.4286,
+        "status_original": "ok",
+        "status_paraphrase": "ok",
+        "chosen_original": [
+          "Animal Farm",
+          "The Tale of Pigling Bland",
+          "The Sheep-Pig"
+        ],
+        "chosen_paraphrase": [
+          "Animal Farm",
+          "The Tale of Pigling Bland",
+          "The Sheep-Pig"
+        ],
+        "cited_original": [
+          "doc_620_1_0",
+          "doc_620_1_2",
+          "doc_10309074_5941_0",
+          "doc_3021563_2725_0"
+        ],
+        "cited_paraphrase": [
+          "doc_620_1_0",
+          "doc_620_1_1",
+          "doc_10309074_5941_0",
+          "doc_3021563_2725_0"
+        ],
+        "cited_jaccard": 0.6,
+        "books_jaccard": 1.0
+      },
+      {
+        "id": "g23",
+        "original": "pigs lead a revolt of animals against the farmer and later become just like humans",
+        "paraphrase": "satire where animals drive out the farmer, then the pigs become the new masters",
+        "hit_original": true,
+        "hit_paraphrase": true,
+        "mr1_holds": true,
+        "retrieval_jaccard": 0.4286,
+        "status_original": "ok",
+        "status_paraphrase": "ok",
+        "chosen_original": [
+          "Animal Farm",
+          "The Tale of Pigling Bland",
+          "The Sheep-Pig"
+        ],
+        "chosen_paraphrase": [
+          "Animal Farm",
+          "The Sheep-Pig",
+          "The Tale of Pigling Bland"
+        ],
+        "cited_original": [
+          "doc_620_1_0",
+          "doc_620_1_2",
+          "doc_10309074_5941_0",
+          "doc_3021563_2725_0"
+        ],
+        "cited_paraphrase": [
+          "doc_620_1_0",
+          "doc_3021563_2725_0",
+          "doc_10309074_5941_0"
+        ],
+        "cited_jaccard": 0.75,
+        "books_jaccard": 1.0
+      },
+      {
+        "id": "g26",
+        "original": "old cuban fisherman has no luck for 84 days, then catches a huge marlin far out in the gulf",
+        "paraphrase": "an unlucky old fisherman in cuba goes 84 days without a catch and then hooks a giant marlin",
+        "hit_original": true,
+        "hit_paraphrase": true,
+        "mr1_holds": true,
+        "retrieval_jaccard": 0.25,
+        "status_original": "ok",
+        "status_paraphrase": "ok",
+        "chosen_original": [
+          "The Old Man and the Sea",
+          "Black House",
+          "The Man with the Golden Gun"
+        ],
+        "chosen_paraphrase": [
+          "The Old Man and the Sea"
+        ],
+        "cited_original": [
+          "doc_161502_340_0",
+          "doc_1145369_1448_0",
+          "doc_1145369_1448_1",
+          "doc_289586_521_0"
+        ],
+        "cited_paraphrase": [
+          "doc_161502_340_0"
+        ],
+        "cited_jaccard": 0.25,
+        "books_jaccard": 0.3333
+      },
+      {
+        "id": "g26",
+        "original": "old cuban fisherman has no luck for 84 days, then catches a huge marlin far out in the gulf",
+        "paraphrase": "old man fishing alone fights a huge marlin for days far out at sea after a long streak with no fish",
+        "hit_original": true,
+        "hit_paraphrase": true,
+        "mr1_holds": true,
+        "retrieval_jaccard": 0.1111,
+        "status_original": "ok",
+        "status_paraphrase": "ok",
+        "chosen_original": [
+          "The Old Man and the Sea",
+          "Black House",
+          "The Man with the Golden Gun"
+        ],
+        "chosen_paraphrase": [
+          "The Old Man and the Sea"
+        ],
+        "cited_original": [
+          "doc_161502_340_0",
+          "doc_1145369_1448_0",
+          "doc_1145369_1448_1",
+          "doc_289586_521_0"
+        ],
+        "cited_paraphrase": [
+          "doc_161502_340_0"
+        ],
+        "cited_jaccard": 0.25,
+        "books_jaccard": 0.3333
+      },
+      {
+        "id": "g31",
+        "original": "two migrant workers dream of their own farm with rabbits, the big strong one crushes the boss's son hand and later accidentally kills a woman, so his friend shoots him",
+        "paraphrase": "george and lennie are farm workers who want a place with rabbits, lennie breaks curley's hand and later kills a woman by accident and george shoots him",
+        "hit_original": true,
+        "hit_paraphrase": true,
+        "mr1_holds": true,
+        "retrieval_jaccard": 0.4286,
+        "status_original": "ok",
+        "status_paraphrase": "ok",
+        "chosen_original": [
+          "Of Mice and Men"
+        ],
+        "chosen_paraphrase": [
+          "Of Mice and Men"
+        ],
+        "cited_original": [
+          "doc_62120_171_0"
+        ],
+        "cited_paraphrase": [
+          "doc_62120_171_2",
+          "doc_62120_171_1"
+        ],
+        "cited_jaccard": 0.0,
+        "books_jaccard": 1.0
+      },
+      {
+        "id": "g31",
+        "original": "two migrant workers dream of their own farm with rabbits, the big strong one crushes the boss's son hand and later accidentally kills a woman, so his friend shoots him",
+        "paraphrase": "a smart man and his big slow friend work on a ranch during the depression, the big guy accidentally kills the boss son's wife and his friend has to kill him",
+        "hit_original": true,
+        "hit_paraphrase": true,
+        "mr1_holds": true,
+        "retrieval_jaccard": 0.25,
+        "status_original": "ok",
+        "status_paraphrase": "ok",
+        "chosen_original": [
+          "Of Mice and Men"
+        ],
+        "chosen_paraphrase": [
+          "The Girl from Hollywood",
+          "Of Mice and Men",
+          "Gonna Roll the Bones"
+        ],
+        "cited_original": [
+          "doc_62120_171_0"
+        ],
+        "cited_paraphrase": [
+          "doc_23292780_8350_2",
+          "doc_23292780_8350_1",
+          "doc_62120_171_0",
+          "doc_62120_171_1",
+          "doc_5344537_4113_0"
+        ],
+        "cited_jaccard": 0.2,
+        "books_jaccard": 0.3333
+      }
+    ]
+  },
+  "mr3": {
+    "summary": {
+      "queries": 33,
+      "same_order": 0.7576,
+      "same_set": 0.8182,
+      "mean_jaccard": 0.9394,
+      "recall_invariance": 1.0
+    },
+    "rows": [
+      {
+        "id": "g01",
+        "variant": "RICH  WEAPONS  MAKER  PAYS  A  BLACK  MAGICIAN  TO  LET  ALL  THE  DEMONS  OUT  OF  HELL  FOR  ONE  NIGHT",
+        "same_list": true,
+        "same_set": true,
+        "jaccard": 1.0,
+        "hit_original": true,
+        "hit_variant": true
+      },
+      {
+        "id": "g02",
+        "variant": "FANTASY  ABOUT  A  FAMILY  THAT  OWNS  A  LIVING  SHIP  MADE  OF  MAGIC  WOOD  IT  WAKES  UP  AFTER  THREE  GENERATIONS  DIED  ON  IT",
+        "same_list": false,
+        "same_set": false,
+        "jaccard": 0.6667,
+        "hit_original": true,
+        "hit_variant": true
+      },
+      {
+        "id": "g03",
+        "variant": "BUFFY  AND  FAITH  GET  BETRAYED  BY  THE  IMORTAL  AND  TIED  UP  THEN  BUFFY  SEES  ANGEL  AND  SPIKE  FIGHTING  IN  LA",
+        "same_list": true,
+        "same_set": true,
+        "jaccard": 1.0,
+        "hit_original": true,
+        "hit_variant": true
+      },
+      {
+        "id": "g04",
+        "variant": "FATHER  AND  LITTLE  GIRL  RUNNING  FROM  A  GOVERMENT  AGENCY  CALLED  THE  SHOP  DAD  GOT  MIND  CONTROL  POWERS  FROM  A  DRUG  TEST  IN  COLLEGE",
+        "same_list": false,
+        "same_set": true,
+        "jaccard": 1.0,
+        "hit_original": true,
+        "hit_variant": true
+      },
+      {
+        "id": "g05",
+        "variant": "COUNTRY  CALLED  OPIUM  BETWEEN  MEXICO  AND  THE  US  WHERE  WORKERS  HAVE  CHIPS  IN  THEIR  BRAINS  AND  ACT  LIKE  ZOMBIES",
+        "same_list": true,
+        "same_set": true,
+        "jaccard": 1.0,
+        "hit_original": true,
+        "hit_variant": true
+      },
+      {
+        "id": "g06",
+        "variant": "ENGLISH  GIRL  IN  ROMANIA  HAS  TO  WRITE  NICE  ARTICLES  FOR  BRITISH  NEWSPAPERS  SO  HER  FRIENDS  ANNA  AND  PHILIP  GET  LET  OUT  OF  PRISON",
+        "same_list": true,
+        "same_set": true,
+        "jaccard": 1.0,
+        "hit_original": true,
+        "hit_variant": true
+      },
+      {
+        "id": "g07",
+        "variant": "OBITUARY  WRITER  THINKS  ROCK  SINGER  JIMMY  STONE  DIDNT  REALLY  DIE  IN  A  DIVING  ACCIDENT  IN  THE  BAHAMAS  HIS  WIFE  IS  A  POP  SINGER",
+        "same_list": false,
+        "same_set": false,
+        "jaccard": 0.6667,
+        "hit_original": true,
+        "hit_variant": true
+      },
+      {
+        "id": "g08",
+        "variant": "SNIPER  SHOOTS  FIVE  PEOPLE  FROM  A  PARKING  GARAGE  AND  THE  GUY  THEY  ARREST  ONLY  SAYS  GET  JACK  REACHER",
+        "same_list": true,
+        "same_set": true,
+        "jaccard": 1.0,
+        "hit_original": true,
+        "hit_variant": true
+      },
+      {
+        "id": "g09",
+        "variant": "WILLOW  BRINGS  TARA  BACK  TO  LIFE  WITH  AN  OLD  SPELL  AND  A  GINGER  CAT",
+        "same_list": true,
+        "same_set": true,
+        "jaccard": 1.0,
+        "hit_original": true,
+        "hit_variant": true
+      },
+      {
+        "id": "g10",
+        "variant": "WOMAN  AND  HER  LITTLE  DAUGHTER  OPEN  A  CHOCOLATE  SHOP  IN  A  SMALL  FRENCH  VILLAGE  DURING  LENT  AND  THE  PRIEST  HATES  HER",
+        "same_list": true,
+        "same_set": true,
+        "jaccard": 1.0,
+        "hit_original": true,
+        "hit_variant": true
+      },
+      {
+        "id": "g11",
+        "variant": "JULES  VERN  BOOK  ABOUT  A  15  YEAR  OLD  BOY  ON  A  WHALING  SHIP  WHO  RESCUES  SHIPWRECKED  PEOPLE",
+        "same_list": true,
+        "same_set": true,
+        "jaccard": 1.0,
+        "hit_original": true,
+        "hit_variant": true
+      },
+      {
+        "id": "g12",
+        "variant": "BOOK  ABOUT  OAKLAND  BASEBALL  TEAM  USING  STATS  TO  FIND  CHEAP  PLAYERS  COLLEGE  PLAYERS  VS  HIGH  SCHOOL  DRAFT  PICKS",
+        "same_list": false,
+        "same_set": false,
+        "jaccard": 0.6667,
+        "hit_original": true,
+        "hit_variant": true
+      },
+      {
+        "id": "g13",
+        "variant": "ALTERNATE  HISTORY  WHERE  THE  BLACK  PLAGUE  KILLS  ALMOST  EVERYONE  IN  EUROPE  AND  THE  CHARACTERS  GET  REBORN  AGAIN  AND  AGAIN  OVER  CENTURIES",
+        "same_list": true,
+        "same_set": true,
+        "jaccard": 1.0,
+        "hit_original": true,
+        "hit_variant": true
+      },
+      {
+        "id": "g14",
+        "variant": "LESTAT  FEELS  GUILTY  ABOUT  BEING  A  VAMPIRE  HAS  NIGHTMARES  ABOUT  CLAUDIA  AND  IS  VERY  LONELY",
+        "same_list": true,
+        "same_set": true,
+        "jaccard": 1.0,
+        "hit_original": true,
+        "hit_variant": true
+      },
+      {
+        "id": "g15",
+        "variant": "TEEN  SPY  ALEX  RIDER  WORKS  FOR  THE  CIA  AGAINST  BILLIONAIRE  DREVIN  AND  GETS  TRAPPED  IN  A  SUNKEN  SHIP  WHILE  SCUBA  DIVING",
+        "same_list": true,
+        "same_set": true,
+        "jaccard": 1.0,
+        "hit_original": true,
+        "hit_variant": true
+      },
+      {
+        "id": "g16",
+        "variant": "OLD  MYSTERY  WHERE  A  MAID  SEES  A  WOMAN  LEAVE  THE  DEAD  MANS  ROOM  THROUGH  A  DOOR  THAT  WAS  BRICKED  UP  FOR  YEARS",
+        "same_list": true,
+        "same_set": true,
+        "jaccard": 1.0,
+        "hit_original": false,
+        "hit_variant": false
+      },
+      {
+        "id": "g17",
+        "variant": "WHAT  IF  ROOSEVELT  WAS  ASSASINATED  IN  1933  AND  AMERICA  STAYED  OUT  OF  WW2  AND  THE  NAZIS  WON",
+        "same_list": true,
+        "same_set": true,
+        "jaccard": 1.0,
+        "hit_original": true,
+        "hit_variant": true
+      },
+      {
+        "id": "g18",
+        "variant": "COMEDY  WHERE  CROOKS  TIE  A  GUY  UP  AND  SEARCH  THE  HOUSE  FOR  HIDDEN  MONEY  AND  SAM  STEALS  A  MANS  TROUSERS",
+        "same_list": true,
+        "same_set": true,
+        "jaccard": 1.0,
+        "hit_original": true,
+        "hit_variant": true
+      },
+      {
+        "id": "g19",
+        "variant": "YOUNG  GUY  SAMMY  GLICK  GOES  FROM  COPY  BOY  AT  A  NEWSPAPER  TO  HOLLYWOOD  SCREENWRITER  BY  BACKSTABBING  EVERYBODY",
+        "same_list": true,
+        "same_set": true,
+        "jaccard": 1.0,
+        "hit_original": true,
+        "hit_variant": true
+      },
+      {
+        "id": "g20",
+        "variant": "STARVING  POOR  WRITER  WANDERS  THE  STREETS  OF  OSLO  AND  MEETS  A  WOMAN  CALLED  YLAJALI",
+        "same_list": true,
+        "same_set": true,
+        "jaccard": 1.0,
+        "hit_original": true,
+        "hit_variant": true
+      },
+      {
+        "id": "g21",
+        "variant": "VIETNAM  MARINES  BOOK  WITH  JOKER  AND  RAFTER  MAN  RAFTER  MAN  GETS  CRUSHED  BY  A  TANK",
+        "same_list": true,
+        "same_set": true,
+        "jaccard": 1.0,
+        "hit_original": true,
+        "hit_variant": true
+      },
+      {
+        "id": "g22",
+        "variant": "TEXAS  RANGERS  CHASE  A  COMANCHE  HORSE  THIEF  WHO  STOLE  THE  CAPTAINS  HORSE  AND  GAVE  IT  TO  A  MEXICAN  BANDIT",
+        "same_list": true,
+        "same_set": true,
+        "jaccard": 1.0,
+        "hit_original": true,
+        "hit_variant": true
+      },
+      {
+        "id": "g23",
+        "variant": "PIGS  LEAD  A  REVOLT  OF  ANIMALS  AGAINST  THE  FARMER  AND  LATER  BECOME  JUST  LIKE  HUMANS",
+        "same_list": true,
+        "same_set": true,
+        "jaccard": 1.0,
+        "hit_original": true,
+        "hit_variant": true
+      },
+      {
+        "id": "g24",
+        "variant": "BRITISH  SCHOOLBOYS  SURVIVE  A  PLANE  CRASH  ON  A  PACIFIC  ISLAND  AND  SPLIT  INTO  TWO  TRIBES",
+        "same_list": true,
+        "same_set": true,
+        "jaccard": 1.0,
+        "hit_original": true,
+        "hit_variant": true
+      },
+      {
+        "id": "g25",
+        "variant": "AN  OBSESSED  SEA  CAPTAIN  WHO  LOST  A  LEG  CHASES  A  WHITE  WHALE  ACROSS  THE  OCEANS",
+        "same_list": true,
+        "same_set": true,
+        "jaccard": 1.0,
+        "hit_original": true,
+        "hit_variant": true
+      },
+      {
+        "id": "g26",
+        "variant": "OLD  CUBAN  FISHERMAN  HAS  NO  LUCK  FOR  84  DAYS  THEN  CATCHES  A  HUGE  MARLIN  FAR  OUT  IN  THE  GULF",
+        "same_list": false,
+        "same_set": false,
+        "jaccard": 0.6667,
+        "hit_original": true,
+        "hit_variant": true
+      },
+      {
+        "id": "g27",
+        "variant": "A  HOBBIT  IS  HIRED  AS  A  BURGLAR  BY  DWARVES  WHO  WANT  THEIR  TREASURE  BACK  FROM  A  DRAGON",
+        "same_list": true,
+        "same_set": true,
+        "jaccard": 1.0,
+        "hit_original": true,
+        "hit_variant": true
+      },
+      {
+        "id": "g28",
+        "variant": "A  LAWYER  TRAVELS  TO  A  CASTLE  IN  TRANSYLVANIA  AND  BECOMES  A  PRISONER  LATER  THE  COUNT  COMES  TO  ENGLAND  A  YOUNG  WOMAN  BECOMES  A  VAMPIRE  AND  THE  PROFESSOR  AND  HER  SUITORS  HUNT  HIM  BACK  TO  HIS  CASTLE",
+        "same_list": true,
+        "same_set": true,
+        "jaccard": 1.0,
+        "hit_original": true,
+        "hit_variant": true
+      },
+      {
+        "id": "g29",
+        "variant": "A  LAWYER  INVESTIGATES  WHY  A  RESPECTED  DOCTOR  LEFT  HIS  WILL  TO  AN  UGLY  VIOLENT  MAN  WHO  MURDERED  AN  MP  IN  THE  END  A  LETTER  REVEALS  THE  DOCTOR  TOOK  A  POTION  AND  TURNED  INTO  THIS  MAN",
+        "same_list": false,
+        "same_set": true,
+        "jaccard": 1.0,
+        "hit_original": true,
+        "hit_variant": true
+      },
+      {
+        "id": "g30",
+        "variant": "NARRATOR  RENTS  A  HOUSE  NEXT  TO  A  MYSTERIOUS  MILLIONAIRE  WHO  THROWS  HUGE  PARTIES  TO  WIN  BACK  HIS  COUSIN  S  WIFE  LATER  A  WOMAN  IS  KILLED  BY  HIS  YELLOW  CAR  AND  HER  HUSBAND  SHOOTS  HIM",
+        "same_list": false,
+        "same_set": false,
+        "jaccard": 0.6667,
+        "hit_original": false,
+        "hit_variant": false
+      },
+      {
+        "id": "g31",
+        "variant": "TWO  MIGRANT  WORKERS  DREAM  OF  THEIR  OWN  FARM  WITH  RABBITS  THE  BIG  STRONG  ONE  CRUSHES  THE  BOSS  S  SON  HAND  AND  LATER  ACCIDENTALLY  KILLS  A  WOMAN  SO  HIS  FRIEND  SHOOTS  HIM",
+        "same_list": false,
+        "same_set": false,
+        "jaccard": 0.6667,
+        "hit_original": true,
+        "hit_variant": true
+      },
+      {
+        "id": "g32",
+        "variant": "AN  INVENTOR  TRAVELS  TO  THE  YEAR  802701  AND  FINDS  TWO  SPECIES  THE  GENTLE  ELOI  AND  THE  MORLOCKS  WHO  EAT  THEM  THEN  HE  GOES  MILLIONS  OF  YEARS  AHEAD  AND  SEES  THE  DYING  EARTH  WITH  GIANT  CRABS",
+        "same_list": true,
+        "same_set": true,
+        "jaccard": 1.0,
+        "hit_original": true,
+        "hit_variant": true
+      },
+      {
+        "id": "g33",
+        "variant": "A  BILLIONAIRE  BUILDS  AN  ISLAND  THEME  PARK  WITH  CLONED  DINOSAURS  FROM  AMBER  DNA  A  PROGRAMMER  TURNS  OFF  THE  FENCES  RAPTORS  ESCAPE  AND  AT  THE  END  THE  AIR  FORCE  BOMBS  THE  ISLAND",
+        "same_list": true,
+        "same_set": true,
+        "jaccard": 1.0,
+        "hit_original": true,
+        "hit_variant": true
+      }
+    ]
+  }
+}

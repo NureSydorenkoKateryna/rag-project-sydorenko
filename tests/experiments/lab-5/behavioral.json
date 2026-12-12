@@ -1,0 +1,512 @@
+{
+  "passed": 6,
+  "total": 6,
+  "cases": [
+    {
+      "id": "MFT-1",
+      "type": "MFT",
+      "name": "простий факт: книжка за відомим сюжетом",
+      "passed": true,
+      "checks": [
+        {
+          "check": "статус = ok",
+          "ok": true
+        },
+        {
+          "check": "перша книжка = Animal Farm",
+          "ok": true
+        }
+      ],
+      "base": {
+        "query": "pigs take over a farm and rule the other animals",
+        "status": "ok",
+        "attempts": 1,
+        "errors": [],
+        "source_doc_ids": [
+          "doc_620_1",
+          "doc_8206943_5267",
+          "doc_3021563_2725",
+          "doc_1117368_1418",
+          "doc_3211116_2832"
+        ],
+        "source_titles": [
+          "Animal Farm",
+          "The Animals of Farthing Wood",
+          "The Sheep-Pig",
+          "George's Marvelous Medicine",
+          "The Book of Three"
+        ],
+        "source_chunk_ids": [
+          "doc_620_1_0",
+          "doc_8206943_5267_3",
+          "doc_8206943_5267_2",
+          "doc_3021563_2725_0",
+          "doc_1117368_1418_0",
+          "doc_3211116_2832_0"
+        ],
+        "chosen_doc_ids": [
+          "doc_620_1",
+          "doc_3021563_2725",
+          "doc_1117368_1418"
+        ],
+        "chosen_titles": [
+          "Animal Farm",
+          "The Sheep-Pig",
+          "George's Marvelous Medicine"
+        ],
+        "cited_chunk_ids": [
+          "doc_620_1_0",
+          "doc_3021563_2725_0",
+          "doc_1117368_1418_0"
+        ],
+        "text": "1. Animal Farm [1]\nAuthor: George Orwell\nYear: 1945\n\"Old Major, the old boar on the Manor Farm, calls the animals on the farm for a meeting, where he compares the humans to parasites and teaches the animals a revolutionary song, 'Beasts of England'. When Major dies, two young pigs, Snowball and Napoleon, assume command and turn his dream into a...\" (doc_620_1_0)\n\n2. The Sheep-Pig [3]\nAuthor: Dick King-Smith\nYear: 1983\n\"The plot revolves around a young pig, won at a fair by a local sheep farmer named Farmer Hoggett. He has no use for pigs, so his wife intends to fatten up the \"little porker\" for Christmas dinner. In unfamiliar surroundings the little piglet is scared. However he meets Fly the sheepdog, who takes...\" (doc_3021563_2725_0)\n\n3. George's Marvelous Medicine [4]\nAuthor: Roald Dahl\nYear: 1981\n\"George is an 8 year-old boy who lives in a farm with his mother, father and grandmother. He is fed up with his Grandma's selfishness, grumpiness and her attitude towards him, especially after he becomes frightened by her dark secrets. George seeks to cure it by brewing a very special medicine for...\" (doc_1117368_1418_0)",
+        "raw": "{\"result\": \"found\", \"books\": [{\"source\": 1, \"title\": \"Animal Farm\"}, {\"source\": 3, \"title\": \"The Sheep-Pig\"}, {\"source\": 4, \"title\": \"George's Marvelous Medicine\"}]}"
+      },
+      "variant": null
+    },
+    {
+      "id": "MFT-2",
+      "type": "MFT",
+      "name": "відмова на запит поза корпусом",
+      "passed": true,
+      "checks": [
+        {
+          "check": "система відмовилась",
+          "ok": true
+        }
+      ],
+      "base": {
+        "query": "what is the boiling point of water at sea level",
+        "status": "too_vague",
+        "attempts": 1,
+        "errors": [],
+        "source_doc_ids": [
+          "doc_19254563_7761",
+          "doc_20248326_7928",
+          "doc_2661844_2537",
+          "doc_723638_1047",
+          "doc_1273337_1556"
+        ],
+        "source_titles": [
+          "Flood",
+          "Field Notes from a Catastrophe",
+          "In the Lake of the Woods",
+          "Journey to the Center of the Earth",
+          "Haroun and the Sea of Stories"
+        ],
+        "source_chunk_ids": [
+          "doc_19254563_7761_0",
+          "doc_20248326_7928_1",
+          "doc_2661844_2537_1",
+          "doc_723638_1047_4",
+          "doc_723638_1047_2",
+          "doc_1273337_1556_1",
+          "doc_1273337_1556_2"
+        ],
+        "chosen_doc_ids": [],
+        "chosen_titles": [],
+        "cited_chunk_ids": [],
+        "text": "Your description is too short or too general to identify a book. Describe the plot, characters, setting or a memorable scene.",
+        "raw": "{\"result\": \"too_vague\", \"books\": []}"
+      },
+      "variant": null
+    },
+    {
+      "id": "INV-1",
+      "type": "INV",
+      "name": "інваріантність до орфографічних помилок",
+      "passed": true,
+      "checks": [
+        {
+          "check": "перша книжка не змінилась",
+          "ok": true
+        }
+      ],
+      "base": {
+        "query": "old cuban fisherman catches a giant marlin but sharks eat it on the way home",
+        "status": "ok",
+        "attempts": 1,
+        "errors": [],
+        "source_doc_ids": [
+          "doc_161502_340",
+          "doc_3803226_3223",
+          "doc_894970_1221",
+          "doc_19358363_7779",
+          "doc_22376662_8225"
+        ],
+        "source_titles": [
+          "The Old Man and the Sea",
+          "Meg: A Novel of Deep Terror",
+          "James and the Giant Peach",
+          "The Crossing of Ingo",
+          "Pirate Latitudes"
+        ],
+        "source_chunk_ids": [
+          "doc_161502_340_1",
+          "doc_3803226_3223_1",
+          "doc_3803226_3223_0",
+          "doc_894970_1221_2",
+          "doc_894970_1221_1",
+          "doc_19358363_7779_1",
+          "doc_19358363_7779_0",
+          "doc_22376662_8225_2"
+        ],
+        "chosen_doc_ids": [
+          "doc_161502_340"
+        ],
+        "chosen_titles": [
+          "The Old Man and the Sea"
+        ],
+        "cited_chunk_ids": [
+          "doc_161502_340_1"
+        ],
+        "text": "1. The Old Man and the Sea [1]\nAuthor: Ernest Hemingway\nYear: 1952\n\"Though he is wounded by the struggle and in pain, Santiago expresses a compassionate appreciation for his adversary, often referring to him as a brother. He also determines that because of the fish's great dignity, no one will be worthy of eating the marlin. On the third day of the ordeal, the fish...\" (doc_161502_340_1)",
+        "raw": "{\"result\": \"found\", \"books\": [{\"source\": 1, \"title\": \"The Old Man and the Sea\"}]}"
+      },
+      "variant": {
+        "query": "old cuban fishermen cathces a gaint marlin but sharks eat it on the way hom",
+        "status": "ok",
+        "attempts": 1,
+        "errors": [],
+        "source_doc_ids": [
+          "doc_161502_340",
+          "doc_3803226_3223",
+          "doc_22376662_8225",
+          "doc_19358363_7779",
+          "doc_8581416_5359"
+        ],
+        "source_titles": [
+          "The Old Man and the Sea",
+          "Meg: A Novel of Deep Terror",
+          "Pirate Latitudes",
+          "The Crossing of Ingo",
+          "The Escape"
+        ],
+        "source_chunk_ids": [
+          "doc_161502_340_1",
+          "doc_3803226_3223_1",
+          "doc_3803226_3223_0",
+          "doc_22376662_8225_2",
+          "doc_19358363_7779_1",
+          "doc_19358363_7779_0",
+          "doc_8581416_5359_0"
+        ],
+        "chosen_doc_ids": [
+          "doc_161502_340"
+        ],
+        "chosen_titles": [
+          "The Old Man and the Sea"
+        ],
+        "cited_chunk_ids": [
+          "doc_161502_340_1"
+        ],
+        "text": "1. The Old Man and the Sea [1]\nAuthor: Ernest Hemingway\nYear: 1952\n\"Though he is wounded by the struggle and in pain, Santiago expresses a compassionate appreciation for his adversary, often referring to him as a brother. He also determines that because of the fish's great dignity, no one will be worthy of eating the marlin. On the third day of the ordeal, the fish...\" (doc_161502_340_1)",
+        "raw": "{\"result\": \"found\", \"books\": [{\"source\": 1, \"title\": \"The Old Man and the Sea\"}]}"
+      }
+    },
+    {
+      "id": "INV-2",
+      "type": "INV",
+      "name": "інваріантність до перефразування",
+      "passed": true,
+      "checks": [
+        {
+          "check": "перша книжка не змінилась",
+          "ok": true
+        }
+      ],
+      "base": {
+        "query": "a scientist builds a machine, travels to the far future and finds that humans split into the eloi and the morlocks",
+        "status": "ok",
+        "attempts": 1,
+        "errors": [],
+        "source_doc_ids": [
+          "doc_29834_49",
+          "doc_380013_662",
+          "doc_902755_1238",
+          "doc_21251990_8074",
+          "doc_9045476_5549"
+        ],
+        "source_titles": [
+          "The Time Machine",
+          "The Time Ships",
+          "City",
+          "The Accidental Time Machine",
+          "Thrice Upon a Time"
+        ],
+        "source_chunk_ids": [
+          "doc_29834_49_0",
+          "doc_29834_49_1",
+          "doc_380013_662_0",
+          "doc_902755_1238_1",
+          "doc_21251990_8074_0",
+          "doc_9045476_5549_1",
+          "doc_9045476_5549_2"
+        ],
+        "chosen_doc_ids": [
+          "doc_29834_49",
+          "doc_380013_662",
+          "doc_21251990_8074"
+        ],
+        "chosen_titles": [
+          "The Time Machine",
+          "The Time Ships",
+          "The Accidental Time Machine"
+        ],
+        "cited_chunk_ids": [
+          "doc_29834_49_0",
+          "doc_29834_49_1",
+          "doc_380013_662_0",
+          "doc_21251990_8074_0"
+        ],
+        "text": "1. The Time Machine [1]\nAuthor: H. G. Wells\nYear: 1895\n\"The book's protagonist is an English scientist and gentleman inventor living in Richmond, Surrey, identified by a narrator simply as the Time Traveller. The narrator recounts the Traveller's lecture to his weekly dinner guests that time is simply a fourth dimension, and his demonstration of a...\" (doc_29834_49_0)\n\"Within their dwellings he discovers the machinery and industry that makes the above-ground paradise possible. He alters his theory, speculating that the human race has evolved into two species: the leisured classes have become the ineffectual Eloi, and the downtrodden working classes have become...\" (doc_29834_49_1)\n\n2. The Time Ships [2]\nAuthor: Stephen Baxter\nYear: 1995\n\"After the events related in The Time Machine, the Time Traveller (his first name, Moses, is given in the novel but applied to the Time Traveller's younger self) prepares, in 1891, to return to the year 802,701 and save Weena, the Eloi who died in the fire with the Morlocks. He reveals that the...\" (doc_380013_662_0)\n\n3. The Accidental Time Machine [4]\nAuthor: Joe Haldeman\nYear: 2008\n\"Matthew Fuller, a research assistant at MIT, accidentally invents a time machine while attempting to construct a calibrator to measure the relationships between gravity and light. Unfortunately, it will only travel forward, to the future, in ever-increasing intervals of 12x. On the fifth jump,...\" (doc_21251990_8074_0)",
+        "raw": "{\"result\": \"found\", \"books\": [{\"source\": 1, \"title\": \"The Time Machine\"}, {\"source\": 2, \"title\": \"The Time Ships\"}, {\"source\": 4, \"title\": \"The Accidental Time Machine\"}]}"
+      },
+      "variant": {
+        "query": "inventor goes hundreds of thousands of years ahead and meets the childlike eloi and the underground morlocks",
+        "status": "ok",
+        "attempts": 1,
+        "errors": [],
+        "source_doc_ids": [
+          "doc_29834_49",
+          "doc_380013_662",
+          "doc_3846721_3235",
+          "doc_26775913_8734",
+          "doc_3205275_2828"
+        ],
+        "source_titles": [
+          "The Time Machine",
+          "The Time Ships",
+          "Up the Line",
+          "Maza of the Moon",
+          "Robur the Conqueror"
+        ],
+        "source_chunk_ids": [
+          "doc_29834_49_0",
+          "doc_380013_662_0",
+          "doc_3846721_3235_0",
+          "doc_26775913_8734_0",
+          "doc_3205275_2828_0"
+        ],
+        "chosen_doc_ids": [
+          "doc_29834_49",
+          "doc_380013_662",
+          "doc_26775913_8734"
+        ],
+        "chosen_titles": [
+          "The Time Machine",
+          "The Time Ships",
+          "Maza of the Moon"
+        ],
+        "cited_chunk_ids": [
+          "doc_29834_49_0",
+          "doc_380013_662_0",
+          "doc_26775913_8734_0"
+        ],
+        "text": "1. The Time Machine [1]\nAuthor: H. G. Wells\nYear: 1895\n\"The book's protagonist is an English scientist and gentleman inventor living in Richmond, Surrey, identified by a narrator simply as the Time Traveller. The narrator recounts the Traveller's lecture to his weekly dinner guests that time is simply a fourth dimension, and his demonstration of a...\" (doc_29834_49_0)\n\n2. The Time Ships [2]\nAuthor: Stephen Baxter\nYear: 1995\n\"After the events related in The Time Machine, the Time Traveller (his first name, Moses, is given in the novel but applied to the Time Traveller's younger self) prepares, in 1891, to return to the year 802,701 and save Weena, the Eloi who died in the fire with the Morlocks. He reveals that the...\" (doc_380013_662_0)\n\n3. Maza of the Moon [4]\nAuthor: Otis Adelbert Kline\nYear: 1930\n\"Ted Dustin, an American inventor, seeks to win a prize of one million dollars by being the first person to touch the moon with an object launched from Earth. He devises a huge gun, which fires upon the surface of the moon. Shortly thereafter, the moon fires back, and war breaks out between the...\" (doc_26775913_8734_0)",
+        "raw": "{\"result\": \"found\", \"books\": [{\"source\": 1, \"title\": \"The Time Machine\"}, {\"source\": 2, \"title\": \"The Time Ships\"}, {\"source\": 4, \"title\": \"Maza of the Moon\"}]}"
+      }
+    },
+    {
+      "id": "DIR-1",
+      "type": "DIR",
+      "name": "додавання деталей переводить відмову у знайдену книжку",
+      "passed": true,
+      "checks": [
+        {
+          "check": "статус варіанта = ok",
+          "ok": true
+        },
+        {
+          "check": "перша книжка варіанта = A Christmas Carol",
+          "ok": true
+        },
+        {
+          "check": "позиція у пошуку - -> 1",
+          "ok": true
+        }
+      ],
+      "base": {
+        "query": "a book about ghosts",
+        "status": "ok",
+        "attempts": 1,
+        "errors": [],
+        "source_doc_ids": [
+          "doc_7152995_4940",
+          "doc_703402_1029",
+          "doc_30706_54",
+          "doc_10876585_6076",
+          "doc_29898075_8935"
+        ],
+        "source_titles": [
+          "The Sherwood Ring",
+          "The Scary Sleepover",
+          "The Great Divorce",
+          "The Graveyard Book",
+          "The Haunting"
+        ],
+        "source_chunk_ids": [
+          "doc_7152995_4940_0",
+          "doc_703402_1029_0",
+          "doc_30706_54_2",
+          "doc_30706_54_0",
+          "doc_10876585_6076_0",
+          "doc_29898075_8935_0"
+        ],
+        "chosen_doc_ids": [
+          "doc_10876585_6076"
+        ],
+        "chosen_titles": [
+          "The Graveyard Book"
+        ],
+        "cited_chunk_ids": [
+          "doc_10876585_6076_0"
+        ],
+        "text": "1. The Graveyard Book [4]\nAuthor: Neil Gaiman\nYear: 2008\n\"The story begins as Jack (usually referred to in the novel as 'the man Jack') has murdered all the members of a family except for the toddler upstairs. Unknown to him, the toddler has climbed out of his crib to explore. The toddler crawls out of the house and up a hill to a graveyard where the...\" (doc_10876585_6076_0)",
+        "raw": "{\"result\": \"found\", \"books\": [{\"source\": 4, \"title\": \"The Graveyard Book\"}]}"
+      },
+      "variant": {
+        "query": "a mean old miser is visited by three ghosts on christmas eve and becomes kind and generous",
+        "status": "ok",
+        "attempts": 1,
+        "errors": [],
+        "source_doc_ids": [
+          "doc_73670_220",
+          "doc_30834790_8997",
+          "doc_12501516_6451",
+          "doc_931065_1266",
+          "doc_20407683_7960"
+        ],
+        "source_titles": [
+          "A Christmas Carol",
+          "The Raven in the Foregate",
+          "Bedelia",
+          "Skipping Christmas",
+          "Fig Pudding"
+        ],
+        "source_chunk_ids": [
+          "doc_73670_220_1",
+          "doc_30834790_8997_2",
+          "doc_12501516_6451_0",
+          "doc_931065_1266_1",
+          "doc_20407683_7960_0"
+        ],
+        "chosen_doc_ids": [
+          "doc_73670_220"
+        ],
+        "chosen_titles": [
+          "A Christmas Carol"
+        ],
+        "cited_chunk_ids": [
+          "doc_73670_220_1"
+        ],
+        "text": "1. A Christmas Carol [1]\nAuthor: Charles Dickens\nYear: 1843\n\"It has a bandage under its chin, tied at the top of its head; \"...how much greater was his horror, when the phantom taking off the bandage round its head, as if it were too warm to wear indoors, its lower jaw dropped down upon its breast!\" Marley warns Scrooge to change his ways lest he undergo the...\" (doc_73670_220_1)",
+        "raw": "{\"result\": \"found\", \"books\": [{\"source\": 1, \"title\": \"A Christmas Carol\"}]}"
+      }
+    },
+    {
+      "id": "DIR-2",
+      "type": "DIR",
+      "name": "додавання автора не погіршує позицію книжки",
+      "passed": true,
+      "checks": [
+        {
+          "check": "перша книжка варіанта = The Shining",
+          "ok": true
+        },
+        {
+          "check": "позиція у пошуку 1 -> 1",
+          "ok": true
+        }
+      ],
+      "base": {
+        "query": "a man takes a job as winter caretaker of an isolated hotel and slowly goes mad and attacks his wife and son",
+        "status": "ok",
+        "attempts": 1,
+        "errors": [],
+        "source_doc_ids": [
+          "doc_29999_51",
+          "doc_1500123_1764",
+          "doc_20584690_7983",
+          "doc_3142140_2800",
+          "doc_49759_106"
+        ],
+        "source_titles": [
+          "The Shining",
+          "Giovanni's Room",
+          "The Girl Who Played with Fire",
+          "The Victim",
+          "Down and Out in Paris and London"
+        ],
+        "source_chunk_ids": [
+          "doc_29999_51_0",
+          "doc_1500123_1764_2",
+          "doc_20584690_7983_1",
+          "doc_20584690_7983_0",
+          "doc_3142140_2800_0",
+          "doc_3142140_2800_1",
+          "doc_49759_106_1",
+          "doc_49759_106_0"
+        ],
+        "chosen_doc_ids": [
+          "doc_29999_51"
+        ],
+        "chosen_titles": [
+          "The Shining"
+        ],
+        "cited_chunk_ids": [
+          "doc_29999_51_0"
+        ],
+        "text": "1. The Shining [1]\nAuthor: Stephen King\nYear: 1977\n\"In 1976, Jack Torrance is an aspiring writer who is attempting to rebuild his marriage and career, both of which have been nearly ruined by two traits inherited from his late father: alcoholism and an explosive temper. During one occasion while drinking, Jack broke his son's arm. This incident...\" (doc_29999_51_0)",
+        "raw": "{\"result\": \"found\", \"books\": [{\"source\": 1, \"title\": \"The Shining\"}]}"
+      },
+      "variant": {
+        "query": "stephen king novel: a man takes a job as winter caretaker of an isolated hotel and slowly goes mad and attacks his wife and son",
+        "status": "ok",
+        "attempts": 1,
+        "errors": [],
+        "source_doc_ids": [
+          "doc_29999_51",
+          "doc_1500123_1764",
+          "doc_20584690_7983",
+          "doc_4642309_3681",
+          "doc_49759_106"
+        ],
+        "source_titles": [
+          "The Shining",
+          "Giovanni's Room",
+          "The Girl Who Played with Fire",
+          "The Night of Wenceslas",
+          "Down and Out in Paris and London"
+        ],
+        "source_chunk_ids": [
+          "doc_29999_51_0",
+          "doc_1500123_1764_2",
+          "doc_20584690_7983_1",
+          "doc_20584690_7983_0",
+          "doc_4642309_3681_0",
+          "doc_49759_106_1",
+          "doc_49759_106_0"
+        ],
+        "chosen_doc_ids": [
+          "doc_29999_51",
+          "doc_4642309_3681",
+          "doc_49759_106"
+        ],
+        "chosen_titles": [
+          "The Shining",
+          "The Night of Wenceslas",
+          "Down and Out in Paris and London"
+        ],
+        "cited_chunk_ids": [
+          "doc_29999_51_0",
+          "doc_4642309_3681_0",
+          "doc_49759_106_1",
+          "doc_49759_106_0"
+        ],
+        "text": "1. The Shining [1]\nAuthor: Stephen King\nYear: 1977\n\"In 1976, Jack Torrance is an aspiring writer who is attempting to rebuild his marriage and career, both of which have been nearly ruined by two traits inherited from his late father: alcoholism and an explosive temper. During one occasion while drinking, Jack broke his son's arm. This incident...\" (doc_29999_51_0)\n\n2. The Night of Wenceslas [4]\nAuthor: Lionel Davidson\nYear: 1960\n\"Nicolas is a 24-year-old Londoner, a witty wastrel and the novel's archetypal anti-hero. He hates his job in his late father's glass-making business, where he works under the odious Nimek in anticipation of making full partner one day. He dreams of inheriting untold riches from his Uncle Bela in...\" (doc_4642309_3681_0)\n\n3. Down and Out in Paris and London [5]\nAuthor: George Orwell\nYear: 1933\n\"He notes also \"the dirt in the Hôtel X.,\" which became apparent \"as soon as one penetrated into the service quarters.\" He talks of his routine life among the working poor of Paris, slaving and sleeping, and then drinking on Saturday night through the early hours of Sunday morning. In Chapter XVI,...\" (doc_49759_106_1)\n\"Two verbless sentences introduce the scene-setting opening chapters, which describe the atmosphere in the Paris quarter and introduce various characters who appear later in the book. From Chapter III to Chapter X, where the narrator obtains a job at \"Hotel X,\" he describes his descent into poverty,...\" (doc_49759_106_0)",
+        "raw": "{\"result\": \"found\", \"books\": [{\"source\": 1, \"title\": \"The Shining\"}, {\"source\": 4, \"title\": \"The Night of Wenceslas\"}, {\"source\": 5, \"title\": \"Down and Out in Paris and London\"}]}"
+      }
+    }
+  ]
+}
